@@ -1,0 +1,214 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Ambulance — MedQuick Support</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F3F0',
+        'on-primary-container': '#003733',
+        'secondary': '#475569',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F1F5F9',
+        'on-secondary-container': '#0F172A',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#4D2600',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003916',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-container text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Emergency Banner -->
+    <div role="region" aria-label="Emergency notice" data-component-id="banner-info" data-component-type="banner" data-component-variant="error" class="w-full bg-error-container text-on-error-container border-b border-outline-variant px-lg py-sm flex items-center justify-center gap-sm">
+      <span class="material-symbols-outlined text-title-md text-error" aria-hidden="true">emergency</span>
+      <p data-design-text-token="label-md" class="font-label text-label-md text-on-error-container">Demo only. In an emergency call 112.</p>
+    </div>
+
+    <!-- Centered Modal Dialog over Ticket Context -->
+    <main class="flex-1 p-lg flex items-center justify-center">
+      <div role="dialog" aria-modal="true" aria-labelledby="amb-modal-title" class="w-full max-w-lg bg-surface border border-outline-variant rounded-lg p-lg flex flex-col gap-md shadow-lg">
+        <header class="flex items-center justify-between border-b border-outline-variant pb-md">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-headline-md text-error" aria-hidden="true">ambulance</span>
+            <h1 id="amb-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Book ambulance</h1>
+          </div>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">TKT-000123</span>
+        </header>
+
+        <!-- Customer Details -->
+        <div class="bg-surface-container-low border border-outline-variant rounded-md p-md flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Aarav Sharma</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">+91 98000 00021</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Flat 12B, Saket, New Delhi 110017</p>
+        </div>
+
+        <!-- Pre-booking Form -->
+        <div id="booking-form" class="flex flex-col gap-md">
+          <label class="min-h-2xl flex items-start gap-sm bg-surface border border-outline-variant rounded-md p-md cursor-pointer">
+            <input id="verify-checkbox" type="checkbox" class="mt-xs w-5 h-5 rounded text-error focus:ring-error">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+              I have verified with the customer that an ambulance is needed
+            </span>
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Reason</span>
+            <select class="min-h-2xl rounded bg-surface border border-outline px-md py-sm font-body text-body-md text-on-surface">
+              <option value="customer_requested">Customer requested</option>
+              <option value="agent_judgement">Agent judgement</option>
+              <option value="no_response_risk">No response and risk</option>
+            </select>
+          </label>
+
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-error">
+            Also advise the customer to call 112 if life-threatening.
+          </p>
+
+          <button id="book-amb-btn" type="button" disabled class="min-h-2xl w-full px-lg py-sm rounded-md bg-error text-on-error font-label text-label-lg inline-flex items-center justify-center gap-sm disabled:opacity-45 disabled:cursor-not-allowed">
+            <span id="book-amb-spinner" hidden class="material-symbols-outlined text-title-lg animate-spin" aria-hidden="true">progress_activity</span>
+            <span id="book-amb-label" data-design-text-token="label-lg">Book ambulance</span>
+          </button>
+        </div>
+
+        <!-- Post-booking Assigned Nearest Driver + Live Status Steps -->
+        <div id="booking-assigned" hidden class="flex flex-col gap-md">
+          <div class="bg-success-container text-on-success-container rounded-md p-md flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Nearest driver assigned automatically</span>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-title text-title-md">Vikram Singh</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md">DL 01 AB 4821</span>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">1.4 km away • Updated 3:42 PM IST</span>
+          </div>
+
+          <!-- Live Status Steps -->
+          <div class="grid grid-cols-4 gap-xs text-center">
+            <div class="p-sm rounded bg-primary-container text-on-primary-container font-label text-label-sm">Assigned</div>
+            <div class="p-sm rounded bg-surface-container text-on-surface-variant font-label text-label-sm">En route</div>
+            <div class="p-sm rounded bg-surface-container text-on-surface-variant font-label text-label-sm">Arrived</div>
+            <div class="p-sm rounded bg-surface-container text-on-surface-variant font-label text-label-sm">Handed over</div>
+          </div>
+        </div>
+
+        <footer class="flex justify-between items-center border-t border-outline-variant pt-sm">
+          <a href="../support/TicketDetail.html" class="font-label text-label-md text-primary underline">Back to TKT-000123</a>
+        </footer>
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var chk = document.getElementById('verify-checkbox');
+      var btn = document.getElementById('book-amb-btn');
+      var spinner = document.getElementById('book-amb-spinner');
+      var lbl = document.getElementById('book-amb-label');
+      var form = document.getElementById('booking-form');
+      var assigned = document.getElementById('booking-assigned');
+
+      chk.addEventListener('change', function () {
+        btn.disabled = !chk.checked;
+      });
+
+      btn.addEventListener('click', function () {
+        if (btn.disabled) return;
+        btn.disabled = true;
+        spinner.hidden = false;
+        lbl.textContent = 'Assigning nearest driver...';
+        setTimeout(function () {
+          form.hidden = true;
+          assigned.hidden = false;
+        }, 700);
+      });
+    })();
+  </script>
+
+
+</body></html>

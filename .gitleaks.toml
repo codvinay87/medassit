@@ -1,0 +1,20 @@
+title = "MedAssist gitleaks"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "ignore local deps and build output"
+paths = [
+  '''(?:^|/)\.venv/''',
+  '''(?:^|/)venv/''',
+  '''(?:^|/)node_modules/''',
+  '''(?:^|/)\.pnpm-store/''',
+  '''(?:^|/)web/\.next/''',
+  '''(?:^|/)backend/\.venv/''',
+  '''(?:^|/)mcp_server/\.venv/''',
+  '''(?:^|/)\.pytest_cache/''',
+  '''(?:^|/)docs/Copy of Freelance Application Kits''',
+  '''(?:^|/)\.env\.example$''',
+  '''(?:^|/)supabase/\.temp/''',
+]

@@ -1,0 +1,155 @@
+{
+  "name": "WF-ERR Error workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "on-error",
+      "name": "On Error",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "name": "workflow",
+              "value": "={{ $json.workflow.name }}",
+              "type": "string"
+            },
+            {
+              "name": "node",
+              "value": "={{ $json.execution.error.node.name }}",
+              "type": "string"
+            },
+            {
+              "name": "message",
+              "value": "={{ $json.execution.error.message }}",
+              "type": "string"
+            },
+            {
+              "name": "execution_id",
+              "value": "={{ $json.execution.id }}",
+              "type": "string"
+            },
+            {
+              "name": "execution_url",
+              "value": "={{ $json.execution.url }}",
+              "type": "string"
+            },
+            {
+              "name": "alert_text",
+              "value": "={{ 'n8n failure in ' + $json.workflow.name + ' at ' + $json.execution.error.node.name + ': ' + $json.execution.error.message }}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "id": "build-alert",
+      "name": "Build Alert",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3,
+      "position": [
+        280,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_ONCALL_CHAT_ID }}",
+        "text": "={{ $json.alert_text }}"
+      },
+      "id": "telegram-on-call",
+      "name": "Telegram On-call",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [
+        560,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $env.DEMO_ALERT_EMAIL }}",
+        "subject": "={{ 'MedAssist n8n failure: ' + $json.workflow }}",
+        "message": "={{ $json.alert_text + '\\n' + $json.execution_url }}"
+      },
+      "id": "email-vinay",
+      "name": "Email Vinay",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2,
+      "position": [
+        560,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.BACKEND_URL + '/webhooks/n8n/error' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { workflow: $json.workflow, node: $json.node, message: $json.message, execution_id: $json.execution_id, execution_url: $json.execution_url } }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Internal-Token",
+              "value": "={{ $env.INTERNAL_TOKEN }}"
+            }
+          ]
+        }
+      },
+      "id": "log-to-backend",
+      "name": "Log To Backend",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [
+        560,
+        440
+      ]
+    }
+  ],
+  "connections": {
+    "On Error": {
+      "main": [
+        [
+          {
+            "node": "Build Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Alert": {
+      "main": [
+        [
+          {
+            "node": "Telegram On-call",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Email Vinay",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Log To Backend",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

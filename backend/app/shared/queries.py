@@ -1,0 +1,1 @@
+"""Shared SQL helpers reused by services and MCP (expanded in later milestones)."""

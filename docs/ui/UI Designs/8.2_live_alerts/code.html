@@ -1,0 +1,411 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Alerts — MedQuick Support</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F3F0',
+        'on-primary-container': '#003733',
+        'secondary': '#475569',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F1F5F9',
+        'on-secondary-container': '#0F172A',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#4D2600',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003916',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Emergency Banner -->
+    <div role="region" aria-label="Emergency notice" data-component-id="banner-info" data-component-type="banner" data-component-variant="error" class="w-full bg-error-container text-on-error-container border-b border-outline-variant px-lg py-sm flex items-center justify-center gap-sm">
+      <span class="material-symbols-outlined text-title-md text-error" aria-hidden="true">emergency</span>
+      <p data-design-text-token="label-md" class="font-label text-label-md text-on-error-container">Demo only. In an emergency call 112.</p>
+    </div>
+
+    <!-- Main Desktop Shell -->
+    <div class="flex-1 grid grid-cols-1 lg:grid-cols-12">
+
+      <!-- Left Sidebar -->
+      <aside class="lg:col-span-3 xl:col-span-2 bg-surface border-r border-outline-variant p-md flex flex-col gap-lg">
+        <div class="flex items-center gap-sm px-sm">
+          <div class="w-xl h-xl rounded-md bg-primary-container text-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">medical_services</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">MedQuick</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Medical Support</span>
+          </div>
+        </div>
+
+        <nav aria-label="Support navigation" class="flex flex-col gap-xs">
+          <a href="../support/LiveAlerts.html" aria-current="page" class="min-h-2xl px-md py-sm rounded-md bg-primary-container text-on-primary-container font-label text-label-md flex items-center justify-between gap-sm">
+            <span class="inline-flex items-center gap-sm">
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">notifications_active</span>
+              <span data-design-text-token="label-md">Live alerts</span>
+            </span>
+            <span class="px-sm py-xs rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">3</span>
+          </a>
+          <a href="../support/TicketDetail.html" class="min-h-2xl px-md py-sm rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-md flex items-center gap-sm">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">confirmation_number</span>
+            <span data-design-text-token="label-md">My tickets</span>
+          </a>
+          <a href="../support/AmbulanceBooking.html" class="min-h-2xl px-md py-sm rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-md flex items-center gap-sm">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">ambulance</span>
+            <span data-design-text-token="label-md">Ambulance</span>
+          </a>
+          <a href="../support/CallScreen.html" class="min-h-2xl px-md py-sm rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-md flex items-center gap-sm">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-md">Library search</span>
+          </a>
+        </nav>
+      </aside>
+
+      <!-- Main Workspace -->
+      <div class="lg:col-span-9 xl:col-span-10 flex flex-col">
+
+        <!-- Sticky Top Bar -->
+        <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-lg py-sm flex flex-wrap items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Live alerts</h1>
+            <button id="live-status-btn" type="button" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+              <span id="live-dot" class="w-sm h-sm rounded-full bg-success"></span>
+              <span id="live-label" data-design-text-token="label-sm">Live</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-sm">
+            <button id="mute-toggle-btn" type="button" class="min-h-2xl px-md py-sm rounded-md bg-surface text-on-surface-variant border border-outline-variant font-label text-label-md inline-flex items-center gap-xs hover:bg-surface-container-low">
+              <span id="mute-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">volume_up</span>
+              <span id="mute-label" data-design-text-token="label-md">Sound on</span>
+            </button>
+            <button id="refresh-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="min-h-2xl px-md py-sm rounded-md bg-surface text-primary border border-outline-variant font-label text-label-md inline-flex items-center justify-center gap-xs hover:bg-primary-container disabled:opacity-50">
+              <span id="refresh-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+              <span data-design-text-token="label-md">Refresh</span>
+            </button>
+            <span id="updated-label" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">
+              Updated 3:42 PM IST
+            </span>
+          </div>
+        </header>
+
+        <main class="p-lg flex flex-col gap-lg">
+          <!-- Top Counts Strip -->
+          <section aria-label="Alert counts" class="grid grid-cols-2 md:grid-cols-4 gap-md">
+            <div class="bg-surface border border-outline-variant rounded-md p-md flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">New</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">4</span>
+            </div>
+            <div class="bg-surface border border-outline-variant rounded-md p-md flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Call now</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">3</span>
+            </div>
+            <div class="bg-surface border border-outline-variant rounded-md p-md flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-warning">Needs callback</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-warning tabular-nums">2</span>
+            </div>
+            <div class="bg-error-container border border-error rounded-md p-md flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-error-container">Escalated</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-error tabular-nums">1</span>
+            </div>
+          </section>
+
+          <!-- Filters Bar -->
+          <section aria-label="Filter alerts" class="bg-surface border border-outline-variant rounded-md p-md flex flex-wrap items-center justify-between gap-md">
+            <div class="flex flex-wrap items-center gap-sm">
+              <select id="filter-area" aria-label="Filter by area" class="min-h-2xl rounded bg-surface border border-outline px-md py-sm font-body text-body-sm text-on-surface">
+                <option value="all">All areas</option>
+                <option value="Saket">Saket</option>
+                <option value="Hauz Khas">Hauz Khas</option>
+                <option value="Malviya Nagar">Malviya Nagar</option>
+              </select>
+              <select id="filter-status" aria-label="Filter by status" class="min-h-2xl rounded bg-surface border border-outline px-md py-sm font-body text-body-sm text-on-surface">
+                <option value="all">All statuses</option>
+                <option value="ESCALATED">Escalated</option>
+                <option value="Call now">Call now</option>
+                <option value="New">New</option>
+                <option value="In call">In call</option>
+                <option value="Done">Done</option>
+              </select>
+              <label class="min-h-2xl px-md py-sm rounded border border-outline-variant inline-flex items-center gap-sm cursor-pointer">
+                <input id="filter-mine" type="checkbox" class="w-4 h-4 rounded text-primary focus:ring-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">My alerts only</span>
+              </label>
+            </div>
+          </section>
+
+          <!-- Live Alert Cards -->
+          <section aria-label="Live alert queue" id="alerts-list" class="grid grid-cols-1 gap-md">
+
+            <!-- Pinned Escalated Card -->
+            <article data-area="Saket" data-status="ESCALATED" data-mine="true" class="alert-card bg-error-container border-2 border-error rounded-md p-md flex flex-col md:flex-row md:items-center justify-between gap-md">
+              <div class="flex flex-col gap-sm">
+                <div class="flex flex-wrap items-center gap-sm">
+                  <span class="px-sm py-xs rounded-full bg-error text-on-error font-label text-label-sm">ESCALATED</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-error-container">BLK-240119</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-error-container tabular-nums">2 min ago</span>
+                </div>
+                <div class="flex flex-wrap items-baseline gap-md">
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-error-container">Rohan Verma</h2>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-error-container">+91 98111 22334</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-error-container">B-44, Hauz Khas Enclave, New Delhi 110016</p>
+                <div class="flex flex-wrap gap-xs">
+                  <span class="px-sm py-xs rounded-full bg-surface text-on-surface border border-outline-variant font-label text-label-sm">Epinephrine Auto-Injector</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-sm shrink-0">
+                <a href="../support/TicketDetail.html" class="min-h-2xl px-lg py-sm rounded-md bg-error text-on-error font-label text-label-lg inline-flex items-center justify-center">
+                  <span data-design-text-token="label-lg">Open</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Call now Card (Teal left border + subtle pulse) -->
+            <article data-area="Saket" data-status="Call now" data-mine="true" class="alert-card bg-surface border border-outline-variant border-l-4 border-l-primary rounded-md p-md flex flex-col md:flex-row md:items-center justify-between gap-md">
+              <div class="flex flex-col gap-sm">
+                <div class="flex flex-wrap items-center gap-sm">
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+                    <span class="w-sm h-sm rounded-full bg-primary animate-pulse"></span>
+                    <span>Call now</span>
+                  </span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">BLK-240117</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">4 min ago</span>
+                </div>
+                <div class="flex flex-wrap items-baseline gap-md">
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Aarav Sharma</h2>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">+91 98000 00021</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Flat 12B, Saket, New Delhi 110017</p>
+                <div class="flex flex-wrap gap-xs">
+                  <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface font-label text-label-sm">Insulin glargine pen</span>
+                  <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface font-label text-label-sm">Dolo 650 Tablet</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-sm shrink-0">
+                <a href="../support/CallScreen.html" class="min-h-2xl px-lg py-sm rounded-md bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center">
+                  <span data-design-text-token="label-lg">Open</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- New Card -->
+            <article data-area="Malviya Nagar" data-status="New" data-mine="false" class="alert-card bg-surface border border-outline-variant rounded-md p-md flex flex-col md:flex-row md:items-center justify-between gap-md">
+              <div class="flex flex-col gap-sm">
+                <div class="flex flex-wrap items-center gap-sm">
+                  <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">New</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">BLK-240115</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">7 min ago</span>
+                </div>
+                <div class="flex flex-wrap items-baseline gap-md">
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Priya Nair</h2>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">+91 98222 44556</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">18/3, Malviya Nagar, New Delhi 110017</p>
+                <div class="flex flex-wrap gap-xs">
+                  <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface font-label text-label-sm">Asthalin Inhaler</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-sm shrink-0">
+                <a href="../support/CallScreen.html" class="min-h-2xl px-lg py-sm rounded-md bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center">
+                  <span data-design-text-token="label-lg">Open</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Done Card -->
+            <article data-area="Saket" data-status="Done" data-mine="true" class="alert-card bg-surface border border-outline-variant rounded-md p-md flex flex-col md:flex-row md:items-center justify-between gap-md">
+              <div class="flex flex-col gap-sm">
+                <div class="flex flex-wrap items-center gap-sm">
+                  <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Done</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">BLK-240108</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">18 min ago</span>
+                </div>
+                <div class="flex flex-wrap items-baseline gap-md">
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Kabir Mehta</h2>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">+91 98765 11223</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">J-22, Saket, New Delhi 110017</p>
+                <div class="flex flex-wrap gap-xs">
+                  <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface font-label text-label-sm">Metformin 500mg</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-sm shrink-0">
+                <a href="../support/TicketDetail.html" class="min-h-2xl px-lg py-sm rounded-md bg-secondary-container text-on-secondary-container border border-outline-variant font-label text-label-lg inline-flex items-center justify-center">
+                  <span data-design-text-token="label-lg">Open</span>
+                </a>
+              </div>
+            </article>
+
+          </section>
+
+          <!-- Empty State -->
+          <div id="alerts-empty" hidden class="bg-surface border border-outline-variant rounded-md p-xl text-center flex flex-col items-center gap-sm">
+            <span class="material-symbols-outlined text-headline-lg text-on-surface-variant" aria-hidden="true">notifications_off</span>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">No alerts right now. You will hear a sound when one arrives.</p>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var areaSel = document.getElementById('filter-area');
+      var statusSel = document.getElementById('filter-status');
+      var mineChk = document.getElementById('filter-mine');
+      var cards = document.querySelectorAll('.alert-card');
+      var emptyBox = document.getElementById('alerts-empty');
+
+      function applyFilters() {
+        var area = areaSel.value;
+        var status = statusSel.value;
+        var mine = mineChk.checked;
+        var visibleCount = 0;
+        cards.forEach(function (card) {
+          var matchArea = area === 'all' || card.getAttribute('data-area') === area;
+          var matchStatus = status === 'all' || card.getAttribute('data-status') === status;
+          var matchMine = !mine || card.getAttribute('data-mine') === 'true';
+          var show = matchArea && matchStatus && matchMine;
+          card.hidden = !show;
+          if (show) visibleCount++;
+        });
+        emptyBox.hidden = visibleCount > 0;
+      }
+
+      areaSel.addEventListener('change', applyFilters);
+      statusSel.addEventListener('change', applyFilters);
+      mineChk.addEventListener('change', applyFilters);
+
+      var muted = false;
+      var muteBtn = document.getElementById('mute-toggle-btn');
+      var muteIcon = document.getElementById('mute-icon');
+      var muteLabel = document.getElementById('mute-label');
+      muteBtn.addEventListener('click', function () {
+        muted = !muted;
+        muteIcon.textContent = muted ? 'volume_off' : 'volume_up';
+        muteLabel.textContent = muted ? 'Muted' : 'Sound on';
+      });
+
+      var liveBtn = document.getElementById('live-status-btn');
+      var liveDot = document.getElementById('live-dot');
+      var liveLabel = document.getElementById('live-label');
+      var offline = false;
+      liveBtn.addEventListener('click', function () {
+        offline = !offline;
+        if (offline) {
+          liveBtn.className = 'inline-flex items-center gap-xs px-sm py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm';
+          liveDot.className = 'w-sm h-sm rounded-full bg-on-surface-variant';
+          liveLabel.textContent = 'Reconnecting…';
+        } else {
+          liveBtn.className = 'inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+          liveDot.className = 'w-sm h-sm rounded-full bg-success';
+          liveLabel.textContent = 'Live';
+        }
+      });
+
+      var refreshBtn = document.getElementById('refresh-btn');
+      var refreshIcon = document.getElementById('refresh-icon');
+      var updatedLabel = document.getElementById('updated-label');
+      refreshBtn.addEventListener('click', function () {
+        if (refreshBtn.disabled) return;
+        refreshBtn.disabled = true;
+        refreshIcon.classList.add('animate-spin');
+        setTimeout(function () {
+          refreshIcon.classList.remove('animate-spin');
+          refreshBtn.disabled = false;
+          var now = new Date();
+          var ist = now.toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true });
+          updatedLabel.textContent = 'Updated ' + ist + ' IST';
+        }, 700);
+      });
+    })();
+  </script>
+
+
+</body></html>

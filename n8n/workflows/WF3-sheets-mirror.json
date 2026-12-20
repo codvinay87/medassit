@@ -1,0 +1,105 @@
+{
+  "name": "WF3 Sheets live-status mirror",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ticket-status",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "ticket-status-in",
+      "name": "Ticket Status In",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "tickets"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ticket_no": "={{ $json.body.ticket_no ?? $json.ticket_no }}",
+            "status": "={{ $json.body.status ?? $json.status }}",
+            "previous_status": "={{ $json.body.previous_status ?? $json.previous_status }}",
+            "area": "={{ $json.body.area ?? $json.area }}",
+            "changed_at": "={{ $json.body.changed_at ?? $json.changed_at }}",
+            "changed_by": "={{ $json.body.changed_by ?? $json.changed_by }}"
+          },
+          "matchingColumns": [
+            "ticket_no"
+          ]
+        },
+        "options": {}
+      },
+      "id": "upsert-sheet-row",
+      "name": "Upsert Sheet Row",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        300,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": true } }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "ack",
+      "name": "Ack",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        600,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Ticket Status In": {
+      "main": [
+        [
+          {
+            "node": "Upsert Sheet Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upsert Sheet Row": {
+      "main": [
+        [
+          {
+            "node": "Ack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "WF-ERR Error workflow"
+  },
+  "active": false
+}
