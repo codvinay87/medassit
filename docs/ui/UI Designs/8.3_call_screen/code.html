@@ -1,0 +1,342 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Call Screen — MedQuick Support</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F3F0',
+        'on-primary-container': '#003733',
+        'secondary': '#475569',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F1F5F9',
+        'on-secondary-container': '#0F172A',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#4D2600',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003916',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Emergency Banner -->
+    <div role="region" aria-label="Emergency notice" data-component-id="banner-info" data-component-type="banner" data-component-variant="error" class="w-full bg-error-container text-on-error-container border-b border-outline-variant px-lg py-sm flex items-center justify-center gap-sm">
+      <span class="material-symbols-outlined text-title-md text-error" aria-hidden="true">emergency</span>
+      <p data-design-text-token="label-md" class="font-label text-label-md text-on-error-container">Demo only. In an emergency call 112.</p>
+    </div>
+
+    <!-- Sticky Top Bar with fixed red Book ambulance button at top right -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-lg py-sm flex flex-wrap items-center justify-between gap-md">
+      <div class="flex items-center gap-md">
+        <a href="../support/LiveAlerts.html" class="min-h-2xl px-md py-sm rounded-md border border-outline-variant text-on-surface font-label text-label-md inline-flex items-center gap-xs hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md">Live alerts</span>
+        </a>
+        <div class="flex items-center gap-sm">
+          <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Call workspace</h1>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">BLK-240117</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-sm">
+        <button id="refresh-btn" type="button" class="min-h-2xl px-md py-sm rounded-md bg-surface text-primary border border-outline-variant font-label text-label-md inline-flex items-center gap-xs hover:bg-primary-container disabled:opacity-50">
+          <span id="refresh-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+          <span data-design-text-token="label-md">Refresh</span>
+        </button>
+        <span id="updated-label" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">
+          Updated 3:42 PM IST
+        </span>
+        <a href="../support/AmbulanceBooking.html" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" class="min-h-2xl px-lg py-sm rounded-md bg-error text-on-error font-label text-label-lg inline-flex items-center gap-sm hover:opacity-95">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">ambulance</span>
+          <span data-design-text-token="label-lg">Book ambulance</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- 60 / 40 Split Layout -->
+    <main class="flex-1 p-lg grid grid-cols-1 lg:grid-cols-12 gap-lg max-w-7xl w-full mx-auto">
+
+      <!-- Left Column (60% -> 7 cols): Call script & Pointers from library -->
+      <section class="lg:col-span-7 flex flex-col gap-lg">
+        <div class="bg-surface border border-outline-variant rounded-md p-lg flex flex-col gap-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Call script</h2>
+          <ol class="flex flex-col gap-sm">
+            <li class="border border-outline-variant rounded p-md flex items-center gap-md">
+              <input type="checkbox" checked class="w-5 h-5 rounded text-primary focus:ring-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">1. Introduce yourself as MedQuick medical support.</span>
+            </li>
+            <li class="border border-outline-variant rounded p-md flex items-center gap-md">
+              <input type="checkbox" checked class="w-5 h-5 rounded text-primary focus:ring-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">2. Confirm customer identity and delivery address.</span>
+            </li>
+            <li class="border border-outline-variant rounded p-md flex items-center gap-md">
+              <input type="checkbox" class="w-5 h-5 rounded text-primary focus:ring-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">3. Ask how they feel right now and check for urgent symptoms.</span>
+            </li>
+            <li class="border border-outline-variant rounded p-md flex items-center gap-md">
+              <input type="checkbox" class="w-5 h-5 rounded text-primary focus:ring-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">4. Explain medicine usage and storage from the library pointers below.</span>
+            </li>
+            <li class="border border-outline-variant rounded p-md flex items-center gap-md">
+              <input type="checkbox" class="w-5 h-5 rounded text-primary focus:ring-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">5. Tell them about the 30-minute follow-up check-in.</span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Medicine Section 1 -->
+        <div class="bg-surface border border-outline-variant rounded-md p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-sm">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Insulin glargine pen</h3>
+            <span class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Pointers from library</span>
+          </div>
+          <div class="flex flex-col gap-md">
+            <div class="bg-surface-container-low border border-outline-variant rounded p-md flex flex-col gap-sm">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                Store unopened pens refrigerated (2°C–8°C). Do not freeze. In-use pens may be kept at room temperature below 30°C for up to 28 days.
+              </p>
+              <a href="#source-insulin-storage" class="self-start inline-flex items-center gap-xs px-sm py-xs rounded-full bg-surface border border-outline-variant text-primary font-label text-label-sm hover:bg-primary-container">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">link</span>
+                <span>CDSCO Label • Storage §4.2</span>
+              </a>
+            </div>
+            <div class="bg-surface-container-low border border-outline-variant rounded p-md flex flex-col gap-sm">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                Inject subcutaneously once daily at the same time each day; rotate injection sites within the same region.
+              </p>
+              <a href="#source-insulin-dosing" class="self-start inline-flex items-center gap-xs px-sm py-xs rounded-full bg-surface border border-outline-variant text-primary font-label text-label-sm hover:bg-primary-container">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">link</span>
+                <span>CDSCO Label • Administration §2.1</span>
+              </a>
+            </div>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant border-t border-outline-variant pt-sm">
+            Shown from public labels. Do not diagnose.
+          </p>
+        </div>
+      </section>
+
+      <!-- Right Column (40% -> 5 cols): Customer, Timer, Symptom search, Outcome -->
+      <section class="lg:col-span-5 flex flex-col gap-md">
+        <!-- Customer Card + Call Timer -->
+        <div class="bg-surface border border-outline-variant rounded-md p-md flex flex-col gap-sm">
+          <div class="flex items-start justify-between gap-sm">
+            <div class="flex flex-col gap-xs">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Aarav Sharma</h2>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">+91 98000 00021</span>
+            </div>
+            <div class="px-md py-xs rounded-full bg-primary-container text-on-primary-container font-mono text-mono-md tabular-nums inline-flex items-center gap-xs">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">timer</span>
+              <span id="call-timer">02:14</span>
+            </div>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Flat 12B, Saket, New Delhi 110017</p>
+          <button id="copy-phone-btn" type="button" class="min-h-2xl self-start px-md py-sm rounded-md bg-secondary-container text-on-secondary-container border border-outline-variant font-label text-label-md inline-flex items-center gap-xs">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+            <span id="copy-phone-label" data-design-text-token="label-md">Copy number</span>
+          </button>
+        </div>
+
+        <!-- Log Symptom + Library Search -->
+        <div class="bg-surface border border-outline-variant rounded-md p-md flex flex-col gap-sm">
+          <div class="flex items-center justify-between">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Log symptom</h3>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Shortcut: S</span>
+          </div>
+          <input id="symptom-input" type="text" value="mild dizziness after injection" placeholder="Describe symptom..." class="min-h-2xl w-full rounded bg-surface border border-outline px-md py-sm font-body text-body-md text-on-surface">
+          <div class="flex items-center gap-sm">
+            <select aria-label="Severity" class="min-h-2xl flex-1 rounded bg-surface border border-outline px-md py-sm font-body text-body-md text-on-surface">
+              <option value="mild">Mild</option>
+              <option value="moderate">Moderate</option>
+              <option value="severe">Severe</option>
+            </select>
+            <button id="search-library-btn" type="button" class="min-h-2xl px-md py-sm rounded-md bg-primary text-on-primary font-label text-label-md inline-flex items-center gap-xs">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+              <span data-design-text-token="label-md">Search library</span>
+            </button>
+          </div>
+
+          <p id="searching-indicator" hidden data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Searching…</p>
+
+          <div id="library-snippets" class="flex flex-col gap-sm pt-xs">
+            <div class="bg-surface-container-low border border-outline-variant rounded p-sm flex flex-col gap-xs">
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">
+                Dizziness or sweating may indicate early hypoglycaemia; advise checking blood glucose if a meter is available.
+              </p>
+              <a href="#source-hypo" class="self-start inline-flex items-center gap-xs px-sm py-xs rounded-full bg-surface border border-outline-variant text-primary font-label text-label-sm">
+                <span>CDSCO Label • Warnings §5.1</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Outcome & Complete Call -->
+        <div class="bg-surface border border-outline-variant rounded-md p-md flex flex-col gap-sm">
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Call outcome</span>
+            <select class="min-h-2xl rounded bg-surface border border-outline px-md py-sm font-body text-body-md text-on-surface">
+              <option>Reached, all OK</option>
+              <option>Reached, has concern</option>
+              <option>Not reachable</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Notes</span>
+            <textarea rows="2" placeholder="Add brief call notes..." class="rounded bg-surface border border-outline px-md py-sm font-body text-body-md text-on-surface"></textarea>
+          </label>
+
+          <div id="checkin-scheduled-banner" hidden class="bg-success-container text-on-success-container rounded p-sm flex items-center gap-xs">
+            <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">schedule</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Check-in will be sent at 3:30 PM IST</span>
+          </div>
+
+          <button id="complete-call-btn" type="button" class="min-h-2xl w-full px-lg py-sm rounded-md bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-sm">
+            <span data-design-text-token="label-lg">Complete call and schedule check-in</span>
+          </button>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant text-center">Shortcut: Ctrl+Enter</span>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var secs = 134;
+      var timerEl = document.getElementById('call-timer');
+      setInterval(function () {
+        secs++;
+        var m = String(Math.floor(secs / 60)).padStart(2, '0');
+        var s = String(secs % 60).padStart(2, '0');
+        timerEl.textContent = m + ':' + s;
+      }, 1000);
+
+      document.getElementById('copy-phone-btn').addEventListener('click', function () {
+        var lbl = document.getElementById('copy-phone-label');
+        lbl.textContent = 'Copied';
+        setTimeout(function () { lbl.textContent = 'Copy number'; }, 1500);
+      });
+
+      document.getElementById('search-library-btn').addEventListener('click', function () {
+        var ind = document.getElementById('searching-indicator');
+        ind.hidden = false;
+        setTimeout(function () { ind.hidden = true; }, 600);
+      });
+
+      document.getElementById('complete-call-btn').addEventListener('click', function () {
+        document.getElementById('checkin-scheduled-banner').hidden = false;
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key.toLowerCase() === 's' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          document.getElementById('symptom-input').focus();
+        }
+        if (e.ctrlKey && e.key === 'Enter') {
+          document.getElementById('checkin-scheduled-banner').hidden = false;
+        }
+      });
+
+      var refreshBtn = document.getElementById('refresh-btn');
+      var refreshIcon = document.getElementById('refresh-icon');
+      var updatedLabel = document.getElementById('updated-label');
+      refreshBtn.addEventListener('click', function () {
+        if (refreshBtn.disabled) return;
+        refreshBtn.disabled = true;
+        refreshIcon.classList.add('animate-spin');
+        setTimeout(function () {
+          refreshIcon.classList.remove('animate-spin');
+          refreshBtn.disabled = false;
+          var now = new Date();
+          var ist = now.toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true });
+          updatedLabel.textContent = 'Updated ' + ist + ' IST';
+        }, 700);
+      });
+    })();
+  </script>
+
+
+</body></html>

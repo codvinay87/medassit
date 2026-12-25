@@ -1,0 +1,32 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "allow-build-scripts". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+Error: Cannot find module './e2e/global-setup.ts'
+Require stack:
+- /Users/vinaysinghania/Downloads/MedAssist/web/node_modules/.pnpm/playwright@1.66.0/node_modules/playwright/lib/common/index.js
+- /Users/vinaysinghania/Downloads/MedAssist/web/node_modules/.pnpm/playwright@1.66.0/node_modules/playwright/lib/program.js
+- /Users/vinaysinghania/Downloads/MedAssist/web/node_modules/.pnpm/@playwright+test@1.66.0/node_modules/@playwright/test/cli.js
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolve (node:internal/modules/cjs/loader:1123:20)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolve (/Users/vinaysinghania/Downloads/MedAssist/web/node_modules/.pnpm/playwright@1.66.0/node_modules/playwright/lib/common/index.js:906:19)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveWithHooks (node:internal/modules/customization_hooks:417:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1136:25)
+    at require.resolve (node:internal/modules/helpers:209:31)
+    at resolveScript (/Users/vinaysinghania/Downloads/MedAssist/web/node_modules/.pnpm/playwright@1.66.0/node_modules/playwright/lib/common/index.js:757:18)
+    at /Users/vinaysinghania/Downloads/MedAssist/web/node_modules/.pnpm/playwright@1.66.0/node_modules/playwright/lib/common/index.js:544:128
+    at Array.map (<anonymous>)
+    at new FullConfigInternal (/Users/vinaysinghania/Downloads/MedAssist/web/node_modules/.pnpm/playwright@1.66.0/node_modules/playwright/lib/common/index.js:544:117)
+    at loadConfig (/Users/vinaysinghania/Downloads/MedAssist/web/node_modules/.pnpm/playwright@1.66.0/node_modules/playwright/lib/common/index.js:1407:22)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Object.loadConfigFromFile (/Users/vinaysinghania/Downloads/MedAssist/web/node_modules/.pnpm/playwright@1.66.0/node_modules/playwright/lib/common/index.js:1634:10)
+    at runTests (/Users/vinaysinghania/Downloads/MedAssist/web/node_modules/.pnpm/playwright@1.66.0/node_modules/playwright/lib/cli/testActions.js:44:18)
+    at _Command.<anonymous> (/Users/vinaysinghania/Downloads/MedAssist/web/node_modules/.pnpm/playwright@1.66.0/node_modules/playwright/lib/program.js:55:7) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '/Users/vinaysinghania/Downloads/MedAssist/web/node_modules/.pnpm/playwright@1.66.0/node_modules/playwright/lib/common/index.js',
+    '/Users/vinaysinghania/Downloads/MedAssist/web/node_modules/.pnpm/playwright@1.66.0/node_modules/playwright/lib/program.js',
+    '/Users/vinaysinghania/Downloads/MedAssist/web/node_modules/.pnpm/@playwright+test@1.66.0/node_modules/@playwright/test/cli.js'
+  ]
+}

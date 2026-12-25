@@ -1,0 +1,8 @@
+# MA-006 QA pytest (independent run, medassist_test + local Supabase; credentials not recorded)
+## MA-006 file
+tests/test_ma_006_n8n_reply_validation.py::test_ma_006_valid_reply_still_ok_and_idempotent PASSED [100%]
+
+============================== 15 passed in 0.16s ==============================
+## Full suite
+129 passed, 62 warnings in 25.96s
+(Earlier attempts with a placeholder/superuser SUPABASE_DB_URL failed test_feed only; fixed by using scripts/run-tests.sh role defaults.)

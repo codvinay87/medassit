@@ -1,0 +1,379 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Console — MedQuick Demo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F3F0',
+        'on-primary-container': '#003733',
+        'secondary': '#475569',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F1F5F9',
+        'on-secondary-container': '#0F172A',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#4D2600',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003916',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Emergency Banner -->
+    <div role="region" aria-label="Emergency notice" data-component-id="banner-info" data-component-type="banner" data-component-variant="error" class="w-full bg-error-container text-on-error-container border-b border-outline-variant px-lg py-sm flex items-center justify-center gap-sm">
+      <span class="material-symbols-outlined text-title-md text-error" aria-hidden="true">emergency</span>
+      <p data-design-text-token="label-md" class="font-label text-label-md text-on-error-container">Demo only. In an emergency call 112.</p>
+    </div>
+
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-lg py-sm flex flex-wrap items-center justify-between gap-md">
+      <div class="flex items-center gap-sm">
+        <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">admin_panel_settings</span>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Admin console</h1>
+      </div>
+      <div class="flex items-center gap-sm">
+        <button id="refresh-btn" type="button" class="min-h-2xl px-md py-sm rounded-md bg-surface text-primary border border-outline-variant font-label text-label-md inline-flex items-center gap-xs hover:bg-primary-container disabled:opacity-50">
+          <span id="refresh-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+          <span data-design-text-token="label-md">Refresh</span>
+        </button>
+        <span id="updated-label" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">Updated 3:42 PM IST</span>
+      </div>
+    </header>
+
+    <!-- Tabs Navigation -->
+    <nav aria-label="Admin sections" class="bg-surface border-b border-outline-variant px-lg flex flex-wrap gap-sm">
+      <button type="button" data-admin-tab="users" class="admin-tab min-h-2xl px-md border-b-2 border-primary text-primary font-label text-label-md">Users and roles</button>
+      <button type="button" data-admin-tab="medicines" class="admin-tab min-h-2xl px-md border-b-2 border-transparent text-on-surface-variant font-label text-label-md">Medicines</button>
+      <button type="button" data-admin-tab="library" class="admin-tab min-h-2xl px-md border-b-2 border-transparent text-on-surface-variant font-label text-label-md">Library</button>
+      <button type="button" data-admin-tab="sync" class="admin-tab min-h-2xl px-md border-b-2 border-transparent text-on-surface-variant font-label text-label-md">Sync logs</button>
+      <button type="button" data-admin-tab="settings" class="admin-tab min-h-2xl px-md border-b-2 border-transparent text-on-surface-variant font-label text-label-md">Settings</button>
+    </nav>
+
+    <main class="flex-1 p-lg max-w-7xl w-full mx-auto flex flex-col gap-lg">
+
+      <!-- Tab 1: Users and roles -->
+      <section id="panel-users" class="admin-panel flex flex-col gap-md">
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <input type="search" placeholder="Search users by name or email..." class="min-h-2xl w-full max-w-sm rounded bg-surface border border-outline px-md py-sm font-body text-body-md">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Role changes take effect at next login.</span>
+        </div>
+
+        <div class="bg-surface border border-outline-variant rounded-md overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-low border-b border-outline-variant">
+              <tr>
+                <th class="p-md font-label text-label-md text-on-surface">Name</th>
+                <th class="p-md font-label text-label-md text-on-surface">Email</th>
+                <th class="p-md font-label text-label-md text-on-surface">Phone</th>
+                <th class="p-md font-label text-label-md text-on-surface">Roles</th>
+                <th class="p-md font-label text-label-md text-on-surface">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr>
+                <td class="p-md font-body text-body-md text-on-surface">Vinay Kulkarni</td>
+                <td class="p-md font-body text-body-sm text-on-surface-variant">vinay@medquick.demo</td>
+                <td class="p-md font-mono text-mono-md text-on-surface-variant">+91 98000 00001</td>
+                <td class="p-md">
+                  <div class="flex flex-wrap gap-xs">
+                    <span class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">admin</span>
+                    <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface font-label text-label-sm">customer</span>
+                  </div>
+                </td>
+                <td class="p-md">
+                  <button type="button" class="open-roles-btn min-h-2xl px-md py-sm rounded-md border border-outline-variant text-primary font-label text-label-md hover:bg-primary-container">Edit roles</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="p-md font-body text-body-md text-on-surface">Dr. Ananya Rao</td>
+                <td class="p-md font-body text-body-sm text-on-surface-variant">ananya@medquick.demo</td>
+                <td class="p-md font-mono text-mono-md text-on-surface-variant">+91 98000 00012</td>
+                <td class="p-md">
+                  <span class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">medical support</span>
+                </td>
+                <td class="p-md">
+                  <button type="button" class="open-roles-btn min-h-2xl px-md py-sm rounded-md border border-outline-variant text-primary font-label text-label-md hover:bg-primary-container">Edit roles</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="p-md font-body text-body-md text-on-surface">Vikram Singh</td>
+                <td class="p-md font-body text-body-sm text-on-surface-variant">vikram@medquick.demo</td>
+                <td class="p-md font-mono text-mono-md text-on-surface-variant">+91 98000 00045</td>
+                <td class="p-md">
+                  <div class="flex flex-wrap gap-xs">
+                    <span class="px-sm py-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">ambulance driver</span>
+                    <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface font-label text-label-sm">rider</span>
+                  </div>
+                </td>
+                <td class="p-md">
+                  <button type="button" class="open-roles-btn min-h-2xl px-md py-sm rounded-md border border-outline-variant text-primary font-label text-label-md hover:bg-primary-container">Edit roles</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="p-md font-body text-body-md text-on-surface">Deepak Verma</td>
+                <td class="p-md font-body text-body-sm text-on-surface-variant">deepak@medquick.demo</td>
+                <td class="p-md font-mono text-mono-md text-on-surface-variant">+91 98000 00067</td>
+                <td class="p-md">
+                  <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">store operator</span>
+                </td>
+                <td class="p-md">
+                  <button type="button" class="open-roles-btn min-h-2xl px-md py-sm rounded-md border border-outline-variant text-primary font-label text-label-md hover:bg-primary-container">Edit roles</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tab 2: Medicines -->
+      <section id="panel-medicines" hidden class="admin-panel flex flex-col gap-md">
+        <input type="search" placeholder="Search medicines by SKU or name..." class="min-h-2xl w-full max-w-sm rounded bg-surface border border-outline px-md py-sm font-body text-body-md">
+        <div class="bg-surface border border-outline-variant rounded-md overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-low border-b border-outline-variant">
+              <tr>
+                <th class="p-md font-label text-label-md">SKU</th>
+                <th class="p-md font-label text-label-md">Name</th>
+                <th class="p-md font-label text-label-md">Life-saving</th>
+                <th class="p-md font-label text-label-md">Storage notes</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr>
+                <td class="p-md font-mono text-mono-md">MED-INS-01</td>
+                <td class="p-md font-body text-body-md">Insulin glargine pen</td>
+                <td class="p-md"><input type="checkbox" checked class="w-5 h-5 rounded text-primary"></td>
+                <td class="p-md font-body text-body-sm text-on-surface-variant">Refrigerate 2°C–8°C; pack with gel ice</td>
+              </tr>
+              <tr>
+                <td class="p-md font-mono text-mono-md">MED-DOL-650</td>
+                <td class="p-md font-body text-body-md">Dolo 650 Tablet</td>
+                <td class="p-md"><input type="checkbox" class="w-5 h-5 rounded text-primary"></td>
+                <td class="p-md font-body text-body-sm text-on-surface-variant">Store below 30°C in dry place</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tab 3: Library -->
+      <section id="panel-library" hidden class="admin-panel flex flex-col gap-md">
+        <div class="bg-surface border border-outline-variant rounded-md overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-low border-b border-outline-variant">
+              <tr>
+                <th class="p-md font-label text-label-md">Document</th>
+                <th class="p-md font-label text-label-md">Chunks</th>
+                <th class="p-md font-label text-label-md">Last indexed (IST)</th>
+                <th class="p-md font-label text-label-md">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr>
+                <td class="p-md font-body text-body-md">CDSCO Insulin Glargine Label.pdf</td>
+                <td class="p-md font-mono text-mono-md tabular-nums">42</td>
+                <td class="p-md font-body text-body-sm text-on-surface-variant tabular-nums">2:10 PM IST</td>
+                <td class="p-md"><button type="button" class="min-h-2xl px-md py-sm rounded-md border border-outline-variant text-primary font-label text-label-md">Re-index</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tab 4: Sync logs -->
+      <section id="panel-sync" hidden class="admin-panel flex flex-col gap-md">
+        <div class="bg-surface border border-outline-variant rounded-md overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-low border-b border-outline-variant">
+              <tr>
+                <th class="p-md font-label text-label-md">Level</th>
+                <th class="p-md font-label text-label-md">Workflow / Node</th>
+                <th class="p-md font-label text-label-md">Message</th>
+                <th class="p-md font-label text-label-md">Time (IST)</th>
+                <th class="p-md font-label text-label-md">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr>
+                <td class="p-md"><span class="px-sm py-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">ERROR</span></td>
+                <td class="p-md font-body text-body-sm">whatsapp-checkin / webhook</td>
+                <td class="p-md font-body text-body-sm">Timeout after 5000ms</td>
+                <td class="p-md font-body text-body-sm tabular-nums">3:31 PM IST</td>
+                <td class="p-md"><button type="button" class="min-h-2xl px-md py-sm rounded-md bg-primary text-on-primary font-label text-label-md">Reprocess</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tab 5: Settings -->
+      <section id="panel-settings" hidden class="admin-panel bg-surface border border-outline-variant rounded-md p-lg max-w-xl flex flex-col gap-md">
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface">Check-in wait minutes</span>
+          <input type="number" value="30" class="min-h-2xl rounded bg-surface border border-outline px-md py-sm font-body text-body-md">
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface">No-reply timeout (minutes)</span>
+          <input type="number" value="10" class="min-h-2xl rounded bg-surface border border-outline px-md py-sm font-body text-body-md">
+        </label>
+        <label class="min-h-2xl flex items-center justify-between border border-outline-variant rounded-md px-md py-sm">
+          <span class="font-label text-label-md text-on-surface">Demo mode</span>
+          <input type="checkbox" checked class="w-5 h-5 rounded text-primary">
+        </label>
+      </section>
+
+    </main>
+
+    <!-- Edit Roles Drawer -->
+    <div id="roles-drawer-backdrop" hidden class="fixed inset-0 z-30 bg-on-surface/40 flex justify-end">
+      <div role="dialog" aria-modal="true" class="w-full max-w-md bg-surface min-h-[1024px] p-lg flex flex-col gap-md border-l border-outline-variant" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="flex items-center justify-between border-b border-outline-variant pb-sm">
+          <h2 class="font-title text-title-lg text-on-surface">Edit roles — Vinay Kulkarni</h2>
+          <button id="close-roles-drawer" type="button" aria-label="Close drawer" class="min-h-2xl min-w-2xl rounded-md border border-outline-variant inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant">Role changes take effect at next login.</p>
+        <div class="flex flex-col gap-sm">
+          <label class="min-h-2xl flex items-center gap-sm border border-outline-variant rounded p-sm"><input type="checkbox" checked class="w-5 h-5 rounded text-primary"><span>customer</span></label>
+          <label class="min-h-2xl flex items-center gap-sm border border-outline-variant rounded p-sm"><input type="checkbox" checked class="w-5 h-5 rounded text-primary"><span>admin</span></label>
+          <label class="min-h-2xl flex items-center gap-sm border border-outline-variant rounded p-sm"><input type="checkbox" class="w-5 h-5 rounded text-primary"><span>rider</span></label>
+          <label class="min-h-2xl flex items-center gap-sm border border-outline-variant rounded p-sm"><input type="checkbox" class="w-5 h-5 rounded text-primary"><span>medical support</span></label>
+          <label class="min-h-2xl flex items-center gap-sm border border-outline-variant rounded p-sm"><input type="checkbox" class="w-5 h-5 rounded text-primary"><span>ambulance driver</span></label>
+          <label class="min-h-2xl flex items-center gap-sm border border-outline-variant rounded p-sm"><input type="checkbox" class="w-5 h-5 rounded text-primary"><span>store operator</span></label>
+        </div>
+        <button id="save-roles-btn" type="button" class="min-h-2xl w-full rounded-md bg-primary text-on-primary font-label text-label-lg mt-auto">Save roles</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.admin-tab');
+      var panels = document.querySelectorAll('.admin-panel');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-admin-tab');
+          tabs.forEach(function (t) {
+            var active = t === tab;
+            t.className = active
+              ? 'admin-tab min-h-2xl px-md border-b-2 border-primary text-primary font-label text-label-md'
+              : 'admin-tab min-h-2xl px-md border-b-2 border-transparent text-on-surface-variant font-label text-label-md';
+          });
+          panels.forEach(function (p) {
+            p.hidden = p.id !== 'panel-' + target;
+          });
+        });
+      });
+
+      var drawer = document.getElementById('roles-drawer-backdrop');
+      document.querySelectorAll('.open-roles-btn').forEach(function (b) {
+        b.addEventListener('click', function () { drawer.hidden = false; });
+      });
+      document.getElementById('close-roles-drawer').addEventListener('click', function () { drawer.hidden = true; });
+      document.getElementById('save-roles-btn').addEventListener('click', function () { drawer.hidden = true; });
+
+      var refreshBtn = document.getElementById('refresh-btn');
+      var refreshIcon = document.getElementById('refresh-icon');
+      var updatedLabel = document.getElementById('updated-label');
+      refreshBtn.addEventListener('click', function () {
+        if (refreshBtn.disabled) return;
+        refreshBtn.disabled = true;
+        refreshIcon.classList.add('animate-spin');
+        setTimeout(function () {
+          refreshIcon.classList.remove('animate-spin');
+          refreshBtn.disabled = false;
+          var now = new Date();
+          var ist = now.toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true });
+          updatedLabel.textContent = 'Updated ' + ist + ' IST';
+        }, 700);
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,23 @@
+---
+description: Playwright spec naming, role fixtures and evidence rules for MedAssist story tests.
+globs: ["web/e2e/**", "web/playwright.config.ts"]
+alwaysApply: false
+---
+
+# Playwright evidence rules
+
+## Naming
+- One spec per story: `web/e2e/stories/<ID>-<slug>.spec.ts` (e.g. `web/e2e/stories/MA-002-shop-catalog.spec.ts`).
+- Every test title starts with `[<ID>][AC-n]` followed by a short name, e.g. `[MA-002][AC-1] shop lists all 30 seeded medicines`.
+- One test per acceptance criterion where possible, so `-g "<ID>"` and `-g "AC-2"` select exactly what QA needs.
+
+## Roles
+- Log in through `web/e2e/fixtures/auth.ts` (`loginAs(page, "customer")` etc.). Do not copy login steps or passwords into specs.
+- The password is read from `process.env.DEMO_SEED_PASSWORD`. Never hardcode it.
+
+## Evidence
+- Save story screenshots to `../docs/agile/evidence/<ID>/ac<n>-<name>.png` (paths are relative to `web/`).
+- Trace, video and automatic screenshots are on in `web/playwright.config.ts`. Send per-story artifacts to `--output ../docs/agile/evidence/<ID>/test-results`.
+- Assert on observable outcomes: URL, visible text, element counts, `data-testid`, API responses. Prefer `getByTestId` / `getByRole` over CSS selectors.
+- Record console errors and failed (5xx) responses when an AC says "zero console/5xx errors".
+- Never use `test.skip`, `test.fixme`, `waitForTimeout` as a substitute for an assertion, or weaken an expectation to get green.

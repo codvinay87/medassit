@@ -1,0 +1,5 @@
+ has_table_privilege | has_table_privilege 
+---------------------+---------------------
+ t                   | t
+(1 row)
+

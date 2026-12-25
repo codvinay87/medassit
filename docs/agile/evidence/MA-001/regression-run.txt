@@ -1,0 +1,62 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "allow-build-scripts". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] $ next dev
+
+Running 2 tests using 1 worker
+(node:47089) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+F(node:47135) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+F
+
+  1) e2e/full-journey.spec.ts:3:1 › customer places order and admin sees live alert ────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('order-placed')
+    Expected: visible
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('order-placed') with timeout 20000ms
+      - waiting for getByTestId('order-placed')
+
+
+      11 |   await customer.getByTestId("place-order").click();
+      12 |   const placed = customer.getByTestId("order-placed");
+    > 13 |   await expect(placed).toBeVisible({ timeout: 20_000 });
+         |                        ^
+      14 |   const placedText = await placed.textContent();
+      15 |   const match = placedText?.match(/BLK-[A-Z0-9-]+/);
+      16 |   expect(match).toBeTruthy();
+        at /Users/vinaysinghania/Downloads/MedAssist/web/e2e/full-journey.spec.ts:13:24
+
+    Error Context: test-results/full-journey-customer-places-order-and-admin-sees-live-alert/error-context.md
+
+  2) e2e/login-shop.spec.ts:3:1 › customer login and place insulin order ───────────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('order-placed')
+    Expected: visible
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('order-placed') with timeout 20000ms
+      - waiting for getByTestId('order-placed')
+
+
+       9 |   await expect(page.getByTestId("wallet-balance")).toContainText("₹");
+      10 |   await page.getByTestId("place-order").click();
+    > 11 |   await expect(page.getByTestId("order-placed")).toBeVisible({ timeout: 20_000 });
+         |                                                  ^
+      12 | });
+        at /Users/vinaysinghania/Downloads/MedAssist/web/e2e/login-shop.spec.ts:11:50
+
+    Error Context: test-results/login-shop-customer-login-and-place-insulin-order/error-context.md
+
+  2 failed
+    e2e/full-journey.spec.ts:3:1 › customer places order and admin sees live alert ─────────────────
+    e2e/login-shop.spec.ts:3:1 › customer login and place insulin order ────────────────────────────

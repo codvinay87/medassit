@@ -1,0 +1,17 @@
+[
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-001",
+    "name": "Sample product 1",
+    "category": "home",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/1.jpg",
+    "price_paise": 10100
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "BAD-1",
+    "name": "",
+    "price_paise": 10
+  }
+]

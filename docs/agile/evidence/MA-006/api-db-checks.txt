@@ -1,0 +1,4 @@
+SELECT provider_message_id, count(*) FROM messages WHERE provider_message_id LIKE 'ma006-%' GROUP BY 1
+ma006-7bc91353-5c26-40d4-a132-8065fcd9033e 1
+ma006-d9f74bcb-edc3-4ed2-98ee-5a0c60238fc8 1
+ma006-63089811-d702-47b8-9fba-955cfb9a7025 1

@@ -1,0 +1,24 @@
+{
+  "event_id": "replay-ooo-placed-001",
+  "event_type": "order.placed",
+  "occurred_at": "2026-12-12T15:00:00+05:30",
+  "order": {
+    "external_order_id": "BLK-REPLAY-OOO-001",
+    "store_code": "DS-SAKET-01",
+    "customer": {
+      "external_user_id": "cust_replay_ooo",
+      "first_name": "Out",
+      "phone_e164": "+919800000198",
+      "email": "replay-ooo@no-email.invalid",
+      "area_code": "DEL-SAKET"
+    },
+    "items": [
+      {
+        "sku": "INS-GLA-100",
+        "name": "Insulin",
+        "qty": 1,
+        "price_paise": 89900
+      }
+    ]
+  }
+}

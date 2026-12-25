@@ -1,0 +1,26 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.15.0, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinaysinghania/Downloads/MedAssist/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/vinaysinghania/Downloads/MedAssist/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0, asyncio-1.5.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 15 items
+
+tests/test_ma_006_n8n_reply_validation.py::test_ma_006_missing_provider_message_id_is_422 PASSED [  6%]
+tests/test_ma_006_n8n_reply_validation.py::test_ma_006_bad_provider_message_id_values_are_422[] PASSED [ 13%]
+tests/test_ma_006_n8n_reply_validation.py::test_ma_006_bad_provider_message_id_values_are_422[   ] PASSED [ 20%]
+tests/test_ma_006_n8n_reply_validation.py::test_ma_006_bad_provider_message_id_values_are_422[123] PASSED [ 26%]
+tests/test_ma_006_n8n_reply_validation.py::test_ma_006_bad_provider_message_id_values_are_422[None] PASSED [ 33%]
+tests/test_ma_006_n8n_reply_validation.py::test_ma_006_bad_provider_message_id_values_are_422[value4] PASSED [ 40%]
+tests/test_ma_006_n8n_reply_validation.py::test_ma_006_missing_channel_or_text_is_422[payload0-channel] PASSED [ 46%]
+tests/test_ma_006_n8n_reply_validation.py::test_ma_006_missing_channel_or_text_is_422[payload1-text] PASSED [ 53%]
+tests/test_ma_006_n8n_reply_validation.py::test_ma_006_missing_channel_or_text_is_422[payload2-text] PASSED [ 60%]
+tests/test_ma_006_n8n_reply_validation.py::test_ma_006_missing_channel_or_text_is_422[payload3-Request body must be a JSON object] PASSED [ 66%]
+tests/test_ma_006_n8n_reply_validation.py::test_ma_006_invalid_channel_is_422[sms] PASSED [ 73%]
+tests/test_ma_006_n8n_reply_validation.py::test_ma_006_invalid_channel_is_422[] PASSED [ 80%]
+tests/test_ma_006_n8n_reply_validation.py::test_ma_006_auth_checked_before_validation PASSED [ 86%]
+tests/test_ma_006_n8n_reply_validation.py::test_ma_006_rejection_is_logged_in_plain_english PASSED [ 93%]
+tests/test_ma_006_n8n_reply_validation.py::test_ma_006_valid_reply_still_ok_and_idempotent PASSED [100%]
+
+============================== 15 passed in 0.16s ==============================

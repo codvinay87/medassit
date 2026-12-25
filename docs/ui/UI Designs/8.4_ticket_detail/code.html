@@ -1,0 +1,302 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ticket Detail — MedQuick Support</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F3F0',
+        'on-primary-container': '#003733',
+        'secondary': '#475569',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F1F5F9',
+        'on-secondary-container': '#0F172A',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#4D2600',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003916',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Emergency Banner -->
+    <div role="region" aria-label="Emergency notice" data-component-id="banner-info" data-component-type="banner" data-component-variant="error" class="w-full bg-error-container text-on-error-container border-b border-outline-variant px-lg py-sm flex items-center justify-center gap-sm">
+      <span class="material-symbols-outlined text-title-md text-error" aria-hidden="true">emergency</span>
+      <p data-design-text-token="label-md" class="font-label text-label-md text-on-error-container">Demo only. In an emergency call 112.</p>
+    </div>
+
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-lg py-sm flex flex-wrap items-center justify-between gap-md">
+      <div class="flex flex-wrap items-center gap-md">
+        <a href="../support/LiveAlerts.html" class="min-h-2xl px-md py-sm rounded-md border border-outline-variant text-on-surface font-label text-label-md inline-flex items-center gap-xs hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md">Live alerts</span>
+        </a>
+        <div class="flex flex-wrap items-center gap-sm">
+          <h1 data-design-text-token="mono-md" class="font-mono text-title-lg text-on-surface">TKT-000123</h1>
+          <span class="px-sm py-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">Escalated</span>
+          <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Priority: High</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Order BLK-240117 • Agent: Dr. Ananya R.</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-sm">
+        <button id="refresh-btn" type="button" class="min-h-2xl px-md py-sm rounded-md bg-surface text-primary border border-outline-variant font-label text-label-md inline-flex items-center gap-xs hover:bg-primary-container disabled:opacity-50">
+          <span id="refresh-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+          <span data-design-text-token="label-md">Refresh</span>
+        </button>
+        <span id="updated-label" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">Updated 3:42 PM IST</span>
+      </div>
+    </header>
+
+    <main class="flex-1 p-lg flex flex-col gap-lg max-w-7xl w-full mx-auto">
+
+      <!-- Horizontal Progress Tracker -->
+      <section aria-label="Ticket progress" class="bg-surface border border-outline-variant rounded-md p-md flex flex-col gap-sm">
+        <div class="flex flex-wrap items-center gap-sm">
+          <span class="px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">1. Open</span>
+          <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">arrow_forward</span>
+          <span class="px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">2. Check-in sent</span>
+          <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">arrow_forward</span>
+          <span class="px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">3. Replied</span>
+          <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">arrow_forward</span>
+          <span class="px-md py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm">4. Closed</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-sm border-t border-outline-variant pt-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-error">Escalation path:</span>
+          <span class="px-md py-xs rounded-full bg-error text-on-error font-label text-label-sm">Escalated</span>
+          <span class="material-symbols-outlined text-title-md text-error" aria-hidden="true">arrow_forward</span>
+          <span class="px-md py-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">Ambulance assigned</span>
+          <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">arrow_forward</span>
+          <span class="px-md py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm">Completed</span>
+        </div>
+      </section>
+
+      <!-- 3-Column Content -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+
+        <!-- Left: Timeline of Events -->
+        <section aria-label="Event timeline" class="lg:col-span-4 bg-surface border border-outline-variant rounded-md p-md flex flex-col gap-md">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Timeline</h2>
+          <ol class="flex flex-col gap-md">
+            <li class="flex items-start gap-sm">
+              <span class="material-symbols-outlined text-title-lg text-error shrink-0" aria-hidden="true">ambulance</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Ambulance requested</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">3:39 PM IST • By Dr. Ananya R.</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-sm">
+              <span class="material-symbols-outlined text-title-lg text-warning shrink-0" aria-hidden="true">sms</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Customer replied &#39;3&#39;</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">3:36 PM IST • WhatsApp</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-sm">
+              <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">mail</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Check-in sent on WhatsApp &amp; email</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">3:30 PM IST • System</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-sm">
+              <span class="material-symbols-outlined text-title-lg text-success shrink-0" aria-hidden="true">call</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Call completed</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">3:02 PM IST • By Dr. Ananya R.</span>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Middle: Messages List -->
+        <section aria-label="Messages" class="lg:col-span-4 bg-surface border border-outline-variant rounded-md p-md flex flex-col gap-md">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Messages</h2>
+          <div class="flex flex-col gap-sm">
+            <!-- Outbound -->
+            <div class="self-end max-w-[85%] bg-primary-container text-on-primary-container rounded-md p-sm flex flex-col gap-xs">
+              <p data-design-text-token="body-sm" class="font-body text-body-sm">
+                Quick check-in for order BLK-240117 (session MA-7F3K). Reply 1: All good, 2: Talk to support, 3: Need ambulance.
+              </p>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">3:30 PM IST • WhatsApp Outbound</span>
+            </div>
+            <!-- Inbound -->
+            <div class="self-start max-w-[85%] bg-error-container text-on-error-container border border-error rounded-md p-sm flex flex-col gap-xs">
+              <p data-design-text-token="body-md" class="font-body text-body-md font-semibold">3</p>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-error-container tabular-nums">3:36 PM IST • Aarav Sharma</span>
+            </div>
+            <!-- Outbound -->
+            <div class="self-end max-w-[85%] bg-primary-container text-on-primary-container rounded-md p-sm flex flex-col gap-xs">
+              <p data-design-text-token="body-sm" class="font-body text-body-sm">
+                We received your reply and Dr. Ananya is verifying with you now. If life-threatening, call 112 immediately.
+              </p>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">3:37 PM IST • WhatsApp Outbound</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right: Actions, Cost Card, Logged Symptoms -->
+        <section aria-label="Ticket actions and details" class="lg:col-span-4 flex flex-col gap-md">
+          <!-- Actions Panel -->
+          <div class="bg-surface border border-outline-variant rounded-md p-md flex flex-col gap-sm">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Actions</h2>
+            <button type="button" class="min-h-2xl w-full px-md py-sm rounded-md bg-surface text-primary border border-outline-variant font-label text-label-md hover:bg-primary-container">
+              <span data-design-text-token="label-md">Resend check-in</span>
+            </button>
+            <button type="button" class="min-h-2xl w-full px-md py-sm rounded-md bg-surface text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-container-low">
+              <span data-design-text-token="label-md">Mark callback done</span>
+            </button>
+            <a href="../support/AmbulanceBooking.html" class="min-h-2xl w-full px-md py-sm rounded-md bg-error text-on-error font-label text-label-md inline-flex items-center justify-center">
+              <span data-design-text-token="label-md">Book ambulance</span>
+            </a>
+            <div class="flex flex-col gap-xs pt-xs border-t border-outline-variant">
+              <button type="button" disabled title="Can&#39;t close: ambulance in progress" class="min-h-2xl w-full px-md py-sm rounded-md bg-surface-container text-on-surface-variant font-label text-label-md opacity-50 cursor-not-allowed">
+                <span data-design-text-token="label-md">Close ticket</span>
+              </button>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-warning">Can&#39;t close: ambulance in progress</span>
+            </div>
+          </div>
+
+          <!-- Cost Card -->
+          <div class="bg-surface border border-outline-variant rounded-md p-md flex flex-col gap-sm">
+            <div class="flex items-center justify-between">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Support cost</h3>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">₹4.85</span>
+            </div>
+            <div class="flex justify-between text-body-sm text-on-surface-variant">
+              <span>WhatsApp (3 msgs)</span>
+              <span class="tabular-nums">₹2.40</span>
+            </div>
+            <div class="flex justify-between text-body-sm text-on-surface-variant">
+              <span>Voice call (2m 14s)</span>
+              <span class="tabular-nums">₹2.20</span>
+            </div>
+            <div class="flex justify-between text-body-sm text-on-surface-variant">
+              <span>Email check-in</span>
+              <span class="tabular-nums">₹0.25</span>
+            </div>
+          </div>
+
+          <!-- Logged Symptoms -->
+          <div class="bg-surface border border-outline-variant rounded-md p-md flex flex-col gap-sm">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Logged symptoms</h3>
+            <div class="bg-surface-container-low border border-outline-variant rounded p-sm flex flex-col gap-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Mild dizziness</span>
+                <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Mild</span>
+              </div>
+              <a href="#citation" class="text-primary font-label text-label-sm underline">CDSCO Label • Warnings §5.1</a>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var refreshBtn = document.getElementById('refresh-btn');
+      var refreshIcon = document.getElementById('refresh-icon');
+      var updatedLabel = document.getElementById('updated-label');
+      refreshBtn.addEventListener('click', function () {
+        if (refreshBtn.disabled) return;
+        refreshBtn.disabled = true;
+        refreshIcon.classList.add('animate-spin');
+        setTimeout(function () {
+          refreshIcon.classList.remove('animate-spin');
+          refreshBtn.disabled = false;
+          var now = new Date();
+          var ist = now.toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true });
+          updatedLabel.textContent = 'Updated ' + ist + ' IST';
+        }, 700);
+      });
+    })();
+  </script>
+
+
+</body></html>

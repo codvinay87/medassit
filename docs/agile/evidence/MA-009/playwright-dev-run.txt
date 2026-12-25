@@ -1,0 +1,44 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "allow-build-scripts". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] $ next dev
+
+Running 3 tests using 1 worker
+
+(node:32727) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 e2e/stories/MA-009-fonts.spec.ts:19:3 › MA-009 fonts › [MA-009][AC-2] Google Fonts CSS and woff2 files are requested and return 200 (2.0s)
+  ✓  2 e2e/stories/MA-009-fonts.spec.ts:45:3 › MA-009 fonts › [MA-009][AC-3] Inter is the body font and is loaded (804ms)
+  ✘  3 e2e/stories/MA-009-fonts.spec.ts:61:3 › MA-009 fonts › [MA-009][AC-4] JetBrains Mono is used on /shop SKU lines and is loaded (15.7s)
+
+
+  1) e2e/stories/MA-009-fonts.spec.ts:61:3 › MA-009 fonts › [MA-009][AC-4] JetBrains Mono is used on /shop SKU lines and is loaded 
+
+    Error: expect(page).not.toHaveURL(expected) failed
+
+    Expected pattern: not /\/login/
+    Received string: "http://localhost:3000/login"
+    Timeout: 15000ms
+
+    Call log:
+      - Expect "not toHaveURL" with timeout 15000ms
+        34 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://localhost:3000/login"
+
+
+       at fixtures/auth.ts:78
+
+      76 |   await page.getByTestId("login-password").fill(demoPassword());
+      77 |   await page.getByTestId("login-submit").click();
+    > 78 |   await expect(page).not.toHaveURL(/\/login/, { timeout: 15_000 });
+         |                          ^
+      79 | }
+      80 |
+      81 | /** Reads a rupee amount such as "Wallet: ₹1,000" or "₹899" into paise. */
+        at loginAs (/Users/vinaysinghania/Downloads/MedAssist/web/e2e/fixtures/auth.ts:78:26)
+        at /Users/vinaysinghania/Downloads/MedAssist/web/e2e/stories/MA-009-fonts.spec.ts:62:5
+
+    Error Context: test-results/stories-MA-009-fonts-MA-00-f4821-hop-SKU-lines-and-is-loaded/error-context.md
+
+  1 failed
+    e2e/stories/MA-009-fonts.spec.ts:61:3 › MA-009 fonts › [MA-009][AC-4] JetBrains Mono is used on /shop SKU lines and is loaded 
+  2 passed (25.7s)

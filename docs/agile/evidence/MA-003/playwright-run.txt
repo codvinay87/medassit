@@ -1,0 +1,42 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "allow-build-scripts". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+Running 5 tests using 1 worker
+
+(node:68115) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 e2e/stories/MA-003-call-screen.spec.ts:19:3 › MA-003 medical support call screen › [MA-003][AC-1] RAG symptom guidance streams cited results (9.5s)
+  ✓  2 e2e/stories/MA-003-call-screen.spec.ts:45:3 › MA-003 medical support call screen › [MA-003][AC-2] outcome not_reachable sent on complete (5.2s)
+  ✘  3 e2e/stories/MA-003-call-screen.spec.ts:72:3 › MA-003 medical support call screen › [MA-003][AC-3] Summary shows text after symptom logged (2.2m)
+(node:68317) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 e2e/stories/MA-003-call-screen.spec.ts:102:3 › MA-003 medical support call screen › [MA-003][AC-4] Meta or Control+C does not complete the call (10.1s)
+  ✓  5 e2e/stories/MA-003-call-screen.spec.ts:125:3 › MA-003 medical support call screen › [MA-003][AC-5] customer cannot view call screen (2.2s)
+
+
+  1) e2e/stories/MA-003-call-screen.spec.ts:72:3 › MA-003 medical support call screen › [MA-003][AC-3] Summary shows text after symptom logged 
+
+    TimeoutError: page.waitForResponse: Timeout 120000ms exceeded while waiting for event "response"
+
+      83 |     await expect(page.getByTestId("rag-result").first()).toBeVisible({ timeout: 30_000 });
+      84 |
+    > 85 |     const summaryPromise = page.waitForResponse(
+         |                                 ^
+      86 |       (res) =>
+      87 |         res.url().includes("/summary") &&
+      88 |         res.request().method() === "POST" &&
+        at /Users/vinaysinghania/Downloads/MedAssist/web/e2e/stories/MA-003-call-screen.spec.ts:85:33
+
+    Error Context: ../docs/agile/evidence/MA-003/test-results/stories-MA-003-call-screen-304ac-s-text-after-symptom-logged/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../docs/agile/evidence/MA-003/test-results/stories-MA-003-call-screen-304ac-s-text-after-symptom-logged/trace.zip
+    Usage:
+
+        npx playwright show-trace ../docs/agile/evidence/MA-003/test-results/stories-MA-003-call-screen-304ac-s-text-after-symptom-logged/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    e2e/stories/MA-003-call-screen.spec.ts:72:3 › MA-003 medical support call screen › [MA-003][AC-3] Summary shows text after symptom logged 
+  4 passed (2.7m)

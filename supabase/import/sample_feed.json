@@ -1,0 +1,380 @@
+[
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-001",
+    "name": "Sample product 1",
+    "category": "home",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/1.jpg",
+    "price_paise": 10100
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-002",
+    "name": "Sample product 2",
+    "category": "kitchen",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/2.jpg",
+    "price_paise": 10200
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-003",
+    "name": "Sample product 3",
+    "category": "home",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/3.jpg",
+    "price_paise": 10300
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-004",
+    "name": "Sample product 4",
+    "category": "kitchen",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/4.jpg",
+    "price_paise": 10400
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-005",
+    "name": "Sample product 5",
+    "category": "home",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/5.jpg",
+    "price_paise": 10500
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-006",
+    "name": "Sample product 6",
+    "category": "kitchen",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/6.jpg",
+    "price_paise": 10600
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-007",
+    "name": "Sample product 7",
+    "category": "home",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/7.jpg",
+    "price_paise": 10700
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-008",
+    "name": "Sample product 8",
+    "category": "kitchen",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/8.jpg",
+    "price_paise": 10800
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-009",
+    "name": "Sample product 9",
+    "category": "home",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/9.jpg",
+    "price_paise": 10900
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-010",
+    "name": "Sample product 10",
+    "category": "kitchen",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/10.jpg",
+    "price_paise": 11000
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-011",
+    "name": "Sample product 11",
+    "category": "home",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/11.jpg",
+    "price_paise": 11100
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-012",
+    "name": "Sample product 12",
+    "category": "kitchen",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/12.jpg",
+    "price_paise": 11200
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-013",
+    "name": "Sample product 13",
+    "category": "home",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/13.jpg",
+    "price_paise": 11300
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-014",
+    "name": "Sample product 14",
+    "category": "kitchen",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/14.jpg",
+    "price_paise": -5
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-015",
+    "name": "Sample product 15",
+    "category": "home",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/15.jpg",
+    "price_paise": 11500
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-016",
+    "name": "Sample product 16",
+    "category": "kitchen",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/16.jpg",
+    "price_paise": 11600
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-017",
+    "name": "Sample product 17",
+    "category": "home",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/17.jpg",
+    "price_paise": 11700
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-018",
+    "name": "Sample product 18",
+    "category": "kitchen",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/18.jpg",
+    "price_paise": 11800
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-019",
+    "name": "Sample product 19",
+    "category": "home",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/19.jpg",
+    "price_paise": 11900
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-020",
+    "name": "Sample product 20",
+    "category": "kitchen",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/20.jpg",
+    "price_paise": 12000
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-021",
+    "name": "Sample product 21",
+    "category": "home",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/21.jpg",
+    "price_paise": 12100
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-022",
+    "name": "Sample product 22",
+    "category": "kitchen",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/22.jpg",
+    "price_paise": 12200
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-023",
+    "name": "Sample product 23",
+    "category": "home",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/23.jpg",
+    "price_paise": 12300
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-024",
+    "name": "Sample product 24",
+    "category": "kitchen",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/24.jpg",
+    "price_paise": 12400
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-025",
+    "name": "Sample product 25",
+    "category": "home",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/25.jpg",
+    "price_paise": 12500
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-026",
+    "name": "Sample product 26",
+    "category": "kitchen",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/26.jpg",
+    "price_paise": 12600
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-027",
+    "name": "Sample product 27",
+    "category": "home",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/27.jpg",
+    "price_paise": 12700
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-028",
+    "name": "Sample product 28",
+    "category": "kitchen",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/28.jpg",
+    "price_paise": 12800
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-029",
+    "name": "Sample product 29",
+    "category": "home",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/29.jpg",
+    "price_paise": 12900
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-030",
+    "name": "Sample product 30",
+    "category": "kitchen",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/30.jpg",
+    "price_paise": 13000
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-031",
+    "name": "Sample product 31",
+    "category": "home",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/31.jpg",
+    "price_paise": 13100
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-032",
+    "name": "Sample product 32",
+    "category": "kitchen",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/32.jpg",
+    "price_paise": 13200
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-033",
+    "name": "Sample product 33",
+    "category": "home",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/33.jpg",
+    "price_paise": 13300
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-034",
+    "name": "Sample product 34",
+    "category": "kitchen",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/34.jpg",
+    "price_paise": 13400
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-035",
+    "name": "Sample product 35",
+    "category": "home",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/35.jpg",
+    "price_paise": 13500
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-036",
+    "name": "Sample product 36",
+    "category": "kitchen",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/36.jpg",
+    "price_paise": 13600
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-037",
+    "name": "Sample product 37",
+    "category": "home",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/37.jpg",
+    "price_paise": 13700
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-038",
+    "name": "Sample product 38",
+    "category": "kitchen",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/38.jpg",
+    "price_paise": 13800
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-039",
+    "name": "Sample product 39",
+    "category": "home",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/39.jpg",
+    "price_paise": 13900
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-040",
+    "name": "Sample product 40",
+    "category": "kitchen",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/40.jpg",
+    "price_paise": 14000
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-041",
+    "name": "Sample product 41",
+    "category": "home",
+    "brand": "Serendy",
+    "image_url": "not-a-url",
+    "price_paise": 14100
+  },
+  {
+    "partner_id": "serendy",
+    "partner_sku": "SKU-042",
+    "name": "Sample product 42",
+    "category": "kitchen",
+    "brand": "Serendy",
+    "image_url": "https://example.com/p/42.jpg",
+    "price_paise": 14200
+  }
+]

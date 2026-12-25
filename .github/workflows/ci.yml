@@ -1,0 +1,112 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+env:
+  JWT_SECRET: ci-test-jwt-not-used-in-prod
+  ORDER_WEBHOOK_SECRET: ci-order-webhook-secret
+  INTERNAL_TOKEN: ci-internal-token
+  N8N_INBOUND_TOKEN: ci-n8n-inbound
+  EMBEDDING_PROVIDER: fake
+  CHAT_PROVIDER: fake
+  DISABLE_SCHEDULER: "1"
+  DEMO_SEED_PASSWORD: demo-password
+  MCP_USER_PASSWORD: mcp-demo-password
+  CORS_ORIGINS: http://localhost:3000
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: medassist
+          POSTGRES_PASSWORD: medassist
+          POSTGRES_DB: medassist
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U medassist"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql+psycopg://medassist:medassist@localhost:5433/medassist
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install backend
+        working-directory: backend
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install -U pip
+          .venv/bin/pip install -e ".[dev]" || .venv/bin/pip install \
+            fastapi uvicorn sqlalchemy alembic "psycopg[binary]" pydantic-settings \
+            pgvector httpx tenacity apscheduler PyJWT "pwdlib[bcrypt]" python-dotenv pyyaml \
+            pytest pytest-asyncio mcp
+      - name: Alembic migrate
+        working-directory: backend
+        run: .venv/bin/alembic upgrade head
+      - name: Seed main DB
+        run: backend/.venv/bin/python scripts/seed.py
+      - name: Pytest (unit, integration, replay, MCP)
+        working-directory: backend
+        run: .venv/bin/pytest tests/ -q --tb=line
+
+  supabase-import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Start Supabase local DB
+        run: supabase db start
+      - name: Reset schema + seed
+        run: supabase db reset
+      - name: Role passwords
+        run: bash supabase/scripts/set_local_role_passwords.sh
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pytest import + pgTAP
+        env:
+          SUPABASE_IMPORT_DB_URL: postgresql+psycopg://serendy_importer:serendy_importer_local@127.0.0.1:54322/postgres
+          SUPABASE_DB_URL: postgresql+psycopg://serendy_app:serendy_app_local@127.0.0.1:54322/postgres
+        run: |
+          python -m pip install pytest psycopg[binary] -q
+          pytest supabase/tests/test_import_feed.py -q
+          supabase test db
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - name: Vitest
+        working-directory: web
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm test
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,13 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "allow-build-scripts". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 /Users/vinaysinghania/Downloads/MedAssist/web
+
+ ✓ src/app/globals.css.test.ts (1 test) 2ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  19:51:16
+   Duration  942ms (transform 25ms, setup 0ms, collect 19ms, tests 2ms, environment 344ms, prepare 67ms)
+

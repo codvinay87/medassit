@@ -1,0 +1,20 @@
+# AC-2 SQL check: latest MA-007 case-b webhook rows (medassist_test)
+                  id                  |                  event_id                   |  event_type  | status |           error           
+--------------------------------------+---------------------------------------------+--------------+--------+---------------------------
+ e6c2fe98-21d9-494a-9df0-f20d01971230 | test-ma007-1bf1684143f448c19c4c8e4f79701e2a | order.placed | FAILED | REPROCESS_PAYLOAD_INVALID
+ b000967a-d9f1-4aa8-a7dc-9e11d5be0dc5 | test-ma007-02a3252676b84bd7b7e896dc2ff97416 | order.placed | FAILED | REPROCESS_PAYLOAD_INVALID
+ 5bd64a72-1f4e-46c8-98c1-aa0c1d7bd538 | test-ma007-1e1f9431dcd548e3acd96f1ab888e1b2 | order.placed | FAILED | REPROCESS_PAYLOAD_INVALID
+(3 rows)
+
+ orders_for_ma007_nostorecode 
+------------------------------
+                            0
+(1 row)
+
+ sync_log_id |           webhook_event_id           
+-------------+--------------------------------------
+          87 | 5bd64a72-1f4e-46c8-98c1-aa0c1d7bd538
+          82 | b000967a-d9f1-4aa8-a7dc-9e11d5be0dc5
+          72 | 3a40018c-4135-43c5-b27c-7c4c0e3668a7
+(3 rows)
+

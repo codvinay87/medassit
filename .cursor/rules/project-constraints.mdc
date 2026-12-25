@@ -1,0 +1,15 @@
+---
+description: MedAssist project constraints that every agent and subagent must follow.
+alwaysApply: true
+---
+
+# MedAssist project constraints
+
+- **No git writes.** Never run `git commit`, `git push`, `git merge`, `git rebase`, `git reset --hard`, `git tag` or `git checkout -b`. A project hook blocks them. Read-only `git status`, `git diff`, `git log` are fine. Leave changes in the working tree for Vinay.
+- **Fake demo data only.** Use the seeded demo accounts and demo medicines. Never use real patient data, real phone numbers, or real Telegram/Gmail/WhatsApp/n8n sends in tests. Keep `WHATSAPP_ENABLED=false` unless Vinay asks.
+- **Plain-English logs.** Log messages say what happened in words a non-developer understands (e.g. "No reply for ticket TKT-000123 after 60 minutes"), keeping the existing `log_event` style.
+- **Light, focused tests.** Add the smallest test that proves each acceptance criterion. No giant snapshot suites, no unrelated refactors.
+- **Never hardcode or echo secrets.** Read passwords and keys from environment variables (e.g. `DEMO_SEED_PASSWORD`). Never print, log, screenshot or commit `.env` values. Run `make secrets-check` (gitleaks) before calling a story finished when secrets-related files changed.
+- **Never weaken tests to pass.** Do not delete, skip or loosen assertions, and do not change expected values to match buggy behaviour.
+- **Stack facts.** Backend: FastAPI in `backend/`, Alembic migrations in `backend/alembic/versions/`, pytest in `backend/tests/` (`make test` runs the full gate). Web: Next.js 15 in `web/`, Playwright in `web/e2e/`. Catalog endpoint is `GET /api/v1/catalog`. Session tokens live in memory only, so a full page reload logs the user out: navigate with in-app links in tests, not `page.goto` after login.
+- **Seeded demo logins** (password comes from `DEMO_SEED_PASSWORD`): `admin@demo` (admin), `support@demo` (medical_support), `rider1@demo` (rider), `driver1@demo` (ambulance_driver), `store1@demo` (store_operator), `customer1@no-email.invalid` (customer).

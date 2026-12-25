@@ -1,0 +1,13 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "allow-build-scripts". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] $ next dev
+
+Running 3 tests using 1 worker
+
+(node:35820) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 e2e/stories/MA-009-fonts.spec.ts:19:3 › MA-009 fonts › [MA-009][AC-2] Google Fonts CSS and woff2 files are requested and return 200 (1.5s)
+  ✓  2 e2e/stories/MA-009-fonts.spec.ts:45:3 › MA-009 fonts › [MA-009][AC-3] Inter is the body font and is loaded (754ms)
+  ✓  3 e2e/stories/MA-009-fonts.spec.ts:61:3 › MA-009 fonts › [MA-009][AC-4] JetBrains Mono is used on /shop SKU lines and is loaded (2.1s)
+
+  3 passed (15.5s)

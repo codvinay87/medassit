@@ -1,0 +1,834 @@
+MA-004 pytest evidence
+Verified: 2026-12-21 02:27:58 IST
+NO_REPLY_ESCALATION_SKIP_LOCK: unset
+DATABASE: medassist_test on 127.0.0.1:5433 (credentials not recorded)
+
+===== AC-2: tests/test_ma_004_no_reply_lock.py =====
+COMMAND: cd /Users/vinaysinghania/Downloads/MedAssist/backend && .venv/bin/python -m pytest tests/test_ma_004_no_reply_lock.py -q
+
+..                                                                       [100%]
+2 passed in 0.20s
+AC2_EXIT:0
+
+===== AC-2 verbose names (confirm test_ma_004_no_reply_runs_repeatedly ran) =====
+COMMAND: cd backend && .venv/bin/python -m pytest tests/test_ma_004_no_reply_lock.py -v
+
+============================= test session starts ==============================
+platform darwin -- Python 3.15.0, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinaysinghania/Downloads/MedAssist/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/vinaysinghania/Downloads/MedAssist/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0, asyncio-1.5.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 2 items
+
+tests/test_ma_004_no_reply_lock.py::test_ma_004_advisory_lock_released_after_run PASSED [ 50%]
+tests/test_ma_004_no_reply_lock.py::test_ma_004_no_reply_runs_repeatedly PASSED [100%]
+
+============================== 2 passed in 0.15s ===============================
+AC2_VERBOSE_EXIT:0
+
+===== AC-3: tests/test_scheduler_lock.py =====
+COMMAND: cd /Users/vinaysinghania/Downloads/MedAssist/backend && .venv/bin/python -m pytest tests/test_scheduler_lock.py -q
+
+..                                                                       [100%]
+2 passed in 0.12s
+AC3_EXIT:0
+============================= test session starts ==============================
+platform darwin -- Python 3.15.0, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinaysinghania/Downloads/MedAssist/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/vinaysinghania/Downloads/MedAssist/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0, asyncio-1.5.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 2 items
+
+tests/test_scheduler_lock.py::test_skip_lock_rejected_outside_pytest PASSED [ 50%]
+tests/test_scheduler_lock.py::test_concurrent_no_reply_escalation_escalates_once PASSED [100%]
+
+============================== 2 passed in 0.11s ===============================
+AC3_VERBOSE_EXIT:0
+
+===== AC-4: full backend suite =====
+COMMAND: cd /Users/vinaysinghania/Downloads/MedAssist/backend && .venv/bin/python -m pytest tests -q
+
+................................FFF.F........FF......................... [ 64%]
+.......................................                                  [100%]
+=================================== FAILURES ===================================
+E   psycopg.OperationalError: failed to resolve host 'db.<PROJECT>.supabase.co': [Errno 8] nodename nor servname provided, or not known
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.OperationalError: (psycopg.OperationalError) failed to resolve host 'db.<PROJECT>.supabase.co': [Errno 8] nodename nor servname provided, or not known
+    (Background on this error at: https://sqlalche.me/e/21/e3q8)
+---------------------------- Captured stdout setup -----------------------------
+02:28:31 INFO  [req=ed6338a099b6] LOGIN_OK: User customer1@no-email.invalid logged in (roles customer)
+------------------------------ Captured log setup ------------------------------
+INFO     medassist:logging.py:92 User customer1@no-email.invalid logged in (roles customer)
+/Users/vinaysinghania/Downloads/MedAssist/backend/.venv/lib/python3.15/site-packages/psycopg/_conninfo_attempts.py:55: sqlalchemy.exc.OperationalError: (psycopg.OperationalError) failed to resolve host 'db.<PROJECT>.supabase.co': [Errno 8] nodename nor servname provided, or not known
+E   psycopg.OperationalError: failed to resolve host 'db.<PROJECT>.supabase.co': [Errno 8] nodename nor servname provided, or not known
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.OperationalError: (psycopg.OperationalError) failed to resolve host 'db.<PROJECT>.supabase.co': [Errno 8] nodename nor servname provided, or not known
+    (Background on this error at: https://sqlalche.me/e/21/e3q8)
+---------------------------- Captured stdout setup -----------------------------
+02:28:31 INFO  [req=d42451b8b201] LOGIN_OK: User customer1@no-email.invalid logged in (roles customer)
+------------------------------ Captured log setup ------------------------------
+INFO     medassist:logging.py:92 User customer1@no-email.invalid logged in (roles customer)
+/Users/vinaysinghania/Downloads/MedAssist/backend/.venv/lib/python3.15/site-packages/psycopg/_conninfo_attempts.py:55: sqlalchemy.exc.OperationalError: (psycopg.OperationalError) failed to resolve host 'db.<PROJECT>.supabase.co': [Errno 8] nodename nor servname provided, or not known
+E   psycopg.OperationalError: failed to resolve host 'db.<PROJECT>.supabase.co': [Errno 8] nodename nor servname provided, or not known
+/Users/vinaysinghania/Downloads/MedAssist/backend/.venv/lib/python3.15/site-packages/psycopg/_conninfo_attempts.py:55: psycopg.OperationalError: failed to resolve host 'db.<PROJECT>.supabase.co': [Errno 8] nodename nor servname provided, or not known
+E   psycopg.OperationalError: failed to resolve host 'db.<PROJECT>.supabase.co': [Errno 8] nodename nor servname provided, or not known
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.OperationalError: (psycopg.OperationalError) failed to resolve host 'db.<PROJECT>.supabase.co': [Errno 8] nodename nor servname provided, or not known
+    (Background on this error at: https://sqlalche.me/e/21/e3q8)
+/Users/vinaysinghania/Downloads/MedAssist/backend/.venv/lib/python3.15/site-packages/psycopg/_conninfo_attempts.py:55: sqlalchemy.exc.OperationalError: (psycopg.OperationalError) failed to resolve host 'db.<PROJECT>.supabase.co': [Errno 8] nodename nor servname provided, or not known
+E   assert 0.01 == 1.06 ± 1.1e-06
+      
+      comparison failed
+      Obtained: 0.01
+      Expected: 1.06 ± 1.1e-06
+/Users/vinaysinghania/Downloads/MedAssist/backend/tests/test_mcp.py:125: assert 0.01 == 1.06 ± 1.1e-06
+E   app.shared.errors.AppError: ('ORDER_NOT_FOUND', 'Unknown order BLK-1797800297394', 404)
+
+The above exception was the direct cause of the following exception:
+E   app.mcp.tool_errors.ToolRejected: Unknown order BLK-1797800297394
+/Users/vinaysinghania/Downloads/MedAssist/backend/app/mcp/tool_impl.py:168: app.mcp.tool_errors.ToolRejected: Unknown order BLK-1797800297394
+=============================== warnings summary ===============================
+tests/integration/test_rbac_shop_admin.py: 7 warnings
+tests/integration/test_wallet_orders.py: 3 warnings
+tests/test_ai_provider.py: 1 warning
+tests/test_ambulance.py: 1 warning
+tests/test_auth.py: 6 warnings
+tests/test_feed.py: 3 warnings
+tests/test_logging.py: 1 warning
+tests/test_rag.py: 4 warnings
+tests/test_sse.py: 1 warning
+tests/test_webhook_replay.py: 1 warning
+  /Users/vinaysinghania/Downloads/MedAssist/backend/.venv/lib/python3.15/site-packages/jwt/api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 13 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+tests/integration/test_rbac_shop_admin.py: 8 warnings
+tests/integration/test_wallet_orders.py: 3 warnings
+tests/test_ai_provider.py: 1 warning
+tests/test_ambulance.py: 1 warning
+tests/test_auth.py: 5 warnings
+tests/test_feed.py: 3 warnings
+tests/test_logging.py: 1 warning
+tests/test_rag.py: 4 warnings
+tests/test_sse.py: 1 warning
+tests/test_webhook_replay.py: 1 warning
+  /Users/vinaysinghania/Downloads/MedAssist/backend/.venv/lib/python3.15/site-packages/jwt/api_jwt.py:370: InsecureKeyLengthWarning: The HMAC key is 13 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    decoded = self.decode_complete(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_feed.py::test_feed_area_scoped - sqlalchemy.exc.Operational...
+FAILED tests/test_feed.py::test_feed_save_unsave - sqlalchemy.exc.Operational...
+FAILED tests/test_feed.py::test_feed_without_claims_returns_nothing - psycopg...
+FAILED tests/test_feed.py::test_feed_rls_claims_do_not_leak_on_pooled_connection
+FAILED tests/test_mcp.py::test_get_task_cost_exact_total - assert 0.01 == 1.0...
+FAILED tests/test_mcp.py::test_create_automation_ticket_mcp_user_idempotent
+6 failed, 105 passed, 56 warnings in 25.26s
+AC4_EXIT:1
+
+===== AC-4 failing tests, full traceback (verification only) =====
+COMMAND: cd backend && .venv/bin/python -m pytest tests/test_feed.py tests/test_mcp.py::test_get_task_cost_exact_total tests/test_mcp.py::test_create_automation_ticket_mcp_user_idempotent --tb=short -q
+
+FFFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+____________________________ test_feed_area_scoped _____________________________
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/base.py:154: in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/base.py:3303: in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:460: in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:1355: in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:728: in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/impl.py:176: in _do_get
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/util/langhelpers.py:166: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/impl.py:174: in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:401: in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:690: in __init__
+    self.__connect()
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:947: in __connect
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/util/langhelpers.py:166: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:943: in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/create.py:645: in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/default.py:869: in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/psycopg/connection.py:101: in connect
+    attempts = conninfo_attempts(params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/psycopg/_conninfo_attempts.py:55: in conninfo_attempts
+    raise last_exc
+E   psycopg.OperationalError: failed to resolve host 'db.<PROJECT>.supabase.co': [Errno 8] nodename nor servname provided, or not known
+
+The above exception was the direct cause of the following exception:
+tests/test_feed.py:109: in test_feed_area_scoped
+    res = client.get("/api/v1/feed?tab=trending", headers=headers)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/httpx2/_client.py:1113: in get
+    return self.request(
+.venv/lib/python3.15/site-packages/starlette/testclient.py:518: in request
+    return super().request(
+.venv/lib/python3.15/site-packages/httpx2/_client.py:794: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/httpx2/_client.py:991: in send
+    raise exc
+.venv/lib/python3.15/site-packages/httpx2/_client.py:985: in send
+    response.read()
+.venv/lib/python3.15/site-packages/httpx2/_models.py:891: in read
+    self._content = b"".join(self.iter_bytes())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/httpx2/_models.py:907: in iter_bytes
+    for raw_bytes in self.iter_raw():
+                     ^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/httpx2/_models.py:962: in iter_raw
+    for raw_stream_bytes in self.stream:
+                            ^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/httpx2/_client.py:138: in __iter__
+    yield from self._stream
+.venv/lib/python3.15/site-packages/starlette/testclient.py:384: in iter_body
+    exit_stack.close()
+/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/contextlib.py:686: in close
+    self.__exit__(None, None, None)
+/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/contextlib.py:678: in __exit__
+    raise exc
+/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/contextlib.py:663: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/starlette/testclient.py:399: in close_app
+    raise exception
+.venv/lib/python3.15/site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/starlette/testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv/lib/python3.15/site-packages/fastapi/applications.py:1222: in __call__
+    await super().__call__(scope, receive, send)
+.venv/lib/python3.15/site-packages/starlette/applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.15/site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+.venv/lib/python3.15/site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+.venv/lib/python3.15/site-packages/fastapi/telemetry/_asgi.py:164: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.15/site-packages/fastapi/_body_limit.py:80: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.15/site-packages/starlette/middleware/base.py:203: in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/main.py:78: in request_id_middleware
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/starlette/middleware/base.py:179: in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+.venv/lib/python3.15/site-packages/starlette/middleware/base.py:149: in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+.venv/lib/python3.15/site-packages/starlette/middleware/cors.py:91: in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+.venv/lib/python3.15/site-packages/starlette/middleware/cors.py:149: in simple_response
+    await self.app(scope, receive, send)
+.venv/lib/python3.15/site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+.venv/lib/python3.15/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.15/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.15/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.15/site-packages/starlette/routing.py:683: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.15/site-packages/fastapi/routing.py:2965: in app
+    await route.handle(scope, receive, send)
+.venv/lib/python3.15/site-packages/fastapi/routing.py:1922: in handle
+    await self.original_router.handle(scope, receive, send)
+.venv/lib/python3.15/site-packages/fastapi/routing.py:3051: in handle
+    await included_router._handle_selected(scope, receive, send)
+.venv/lib/python3.15/site-packages/fastapi/routing.py:1936: in _handle_selected
+    await route.handle(scope, receive, send)
+.venv/lib/python3.15/site-packages/fastapi/routing.py:1922: in handle
+    await self.original_router.handle(scope, receive, send)
+.venv/lib/python3.15/site-packages/fastapi/routing.py:3051: in handle
+    await included_router._handle_selected(scope, receive, send)
+.venv/lib/python3.15/site-packages/fastapi/routing.py:1951: in _handle_selected
+    await original_route.handle(scope, receive, send)
+.venv/lib/python3.15/site-packages/fastapi/routing.py:1379: in handle
+    await effective_context.app(scope, receive, send)
+.venv/lib/python3.15/site-packages/fastapi/routing.py:179: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+.venv/lib/python3.15/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.15/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.15/site-packages/fastapi/routing.py:165: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/fastapi/routing.py:769: in app
+    raw_response = await run_endpoint_function(
+.venv/lib/python3.15/site-packages/fastapi/routing.py:390: in run_endpoint_function
+    return await run_in_threadpool(
+.venv/lib/python3.15/site-packages/starlette/concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/anyio/to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py:1124: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/fastapi/telemetry/_api.py:251: in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+app/api/v1/feed.py:30: in list_feed
+    items = feed_service.list_feed_items(str(user.id), tab)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/services/feed.py:44: in list_feed_items
+    with supabase_user_connection(user_id) as conn:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/contextlib.py:203: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+app/supabase_db.py:29: in supabase_user_connection
+    with engine.connect() as conn:
+         ^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/base.py:3279: in connect
+    return self._connection_cls(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/base.py:156: in __init__
+    Connection._handle_dbapi_exception_noconnection(
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/base.py:2436: in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/base.py:154: in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/base.py:3303: in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:460: in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:1355: in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:728: in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/impl.py:176: in _do_get
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/util/langhelpers.py:166: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/impl.py:174: in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:401: in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:690: in __init__
+    self.__connect()
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:947: in __connect
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/util/langhelpers.py:166: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:943: in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/create.py:645: in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/default.py:869: in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/psycopg/connection.py:101: in connect
+    attempts = conninfo_attempts(params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/psycopg/_conninfo_attempts.py:55: in conninfo_attempts
+    raise last_exc
+E   sqlalchemy.exc.OperationalError: (psycopg.OperationalError) failed to resolve host 'db.<PROJECT>.supabase.co': [Errno 8] nodename nor servname provided, or not known
+E   (Background on this error at: https://sqlalche.me/e/21/e3q8)
+---------------------------- Captured stdout setup -----------------------------
+02:28:48 INFO  [req=3f0efcee557d] LOGIN_OK: User customer1@no-email.invalid logged in (roles customer)
+------------------------------ Captured log setup ------------------------------
+INFO     medassist:logging.py:92 User customer1@no-email.invalid logged in (roles customer)
+____________________________ test_feed_save_unsave _____________________________
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/base.py:154: in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/base.py:3303: in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:460: in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:1355: in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:728: in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/impl.py:176: in _do_get
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/util/langhelpers.py:166: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/impl.py:174: in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:401: in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:690: in __init__
+    self.__connect()
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:947: in __connect
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/util/langhelpers.py:166: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:943: in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/create.py:645: in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/default.py:869: in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/psycopg/connection.py:101: in connect
+    attempts = conninfo_attempts(params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/psycopg/_conninfo_attempts.py:55: in conninfo_attempts
+    raise last_exc
+E   psycopg.OperationalError: failed to resolve host 'db.<PROJECT>.supabase.co': [Errno 8] nodename nor servname provided, or not known
+
+The above exception was the direct cause of the following exception:
+tests/test_feed.py:121: in test_feed_save_unsave
+    save = client.post(f"/api/v1/feed/items/{ITEM_A}/save", headers=headers)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/httpx2/_client.py:1204: in post
+    return self.request(
+.venv/lib/python3.15/site-packages/starlette/testclient.py:518: in request
+    return super().request(
+.venv/lib/python3.15/site-packages/httpx2/_client.py:794: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/httpx2/_client.py:991: in send
+    raise exc
+.venv/lib/python3.15/site-packages/httpx2/_client.py:985: in send
+    response.read()
+.venv/lib/python3.15/site-packages/httpx2/_models.py:891: in read
+    self._content = b"".join(self.iter_bytes())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/httpx2/_models.py:907: in iter_bytes
+    for raw_bytes in self.iter_raw():
+                     ^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/httpx2/_models.py:962: in iter_raw
+    for raw_stream_bytes in self.stream:
+                            ^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/httpx2/_client.py:138: in __iter__
+    yield from self._stream
+.venv/lib/python3.15/site-packages/starlette/testclient.py:384: in iter_body
+    exit_stack.close()
+/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/contextlib.py:686: in close
+    self.__exit__(None, None, None)
+/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/contextlib.py:678: in __exit__
+    raise exc
+/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/contextlib.py:663: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/starlette/testclient.py:399: in close_app
+    raise exception
+.venv/lib/python3.15/site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/starlette/testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv/lib/python3.15/site-packages/fastapi/applications.py:1222: in __call__
+    await super().__call__(scope, receive, send)
+.venv/lib/python3.15/site-packages/starlette/applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.15/site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+.venv/lib/python3.15/site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+.venv/lib/python3.15/site-packages/fastapi/telemetry/_asgi.py:164: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.15/site-packages/fastapi/_body_limit.py:80: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.15/site-packages/starlette/middleware/base.py:203: in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/main.py:78: in request_id_middleware
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/starlette/middleware/base.py:179: in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+.venv/lib/python3.15/site-packages/starlette/middleware/base.py:149: in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+.venv/lib/python3.15/site-packages/starlette/middleware/cors.py:91: in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+.venv/lib/python3.15/site-packages/starlette/middleware/cors.py:149: in simple_response
+    await self.app(scope, receive, send)
+.venv/lib/python3.15/site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+.venv/lib/python3.15/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.15/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.15/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.15/site-packages/starlette/routing.py:683: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.15/site-packages/fastapi/routing.py:2965: in app
+    await route.handle(scope, receive, send)
+.venv/lib/python3.15/site-packages/fastapi/routing.py:1922: in handle
+    await self.original_router.handle(scope, receive, send)
+.venv/lib/python3.15/site-packages/fastapi/routing.py:3051: in handle
+    await included_router._handle_selected(scope, receive, send)
+.venv/lib/python3.15/site-packages/fastapi/routing.py:1936: in _handle_selected
+    await route.handle(scope, receive, send)
+.venv/lib/python3.15/site-packages/fastapi/routing.py:1922: in handle
+    await self.original_router.handle(scope, receive, send)
+.venv/lib/python3.15/site-packages/fastapi/routing.py:3051: in handle
+    await included_router._handle_selected(scope, receive, send)
+.venv/lib/python3.15/site-packages/fastapi/routing.py:1951: in _handle_selected
+    await original_route.handle(scope, receive, send)
+.venv/lib/python3.15/site-packages/fastapi/routing.py:1379: in handle
+    await effective_context.app(scope, receive, send)
+.venv/lib/python3.15/site-packages/fastapi/routing.py:179: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+.venv/lib/python3.15/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.15/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.15/site-packages/fastapi/routing.py:165: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/fastapi/routing.py:769: in app
+    raw_response = await run_endpoint_function(
+.venv/lib/python3.15/site-packages/fastapi/routing.py:390: in run_endpoint_function
+    return await run_in_threadpool(
+.venv/lib/python3.15/site-packages/starlette/concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/anyio/to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py:1124: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/fastapi/telemetry/_api.py:251: in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+app/api/v1/feed.py:42: in save_feed_item
+    feed_service.save_item(str(user.id), item_id)
+app/services/feed.py:57: in save_item
+    with supabase_user_connection(user_id) as conn:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/contextlib.py:203: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+app/supabase_db.py:29: in supabase_user_connection
+    with engine.connect() as conn:
+         ^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/base.py:3279: in connect
+    return self._connection_cls(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/base.py:156: in __init__
+    Connection._handle_dbapi_exception_noconnection(
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/base.py:2436: in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/base.py:154: in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/base.py:3303: in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:460: in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:1355: in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:728: in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/impl.py:176: in _do_get
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/util/langhelpers.py:166: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/impl.py:174: in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:401: in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:690: in __init__
+    self.__connect()
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:947: in __connect
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/util/langhelpers.py:166: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:943: in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/create.py:645: in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/default.py:869: in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/psycopg/connection.py:101: in connect
+    attempts = conninfo_attempts(params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/psycopg/_conninfo_attempts.py:55: in conninfo_attempts
+    raise last_exc
+E   sqlalchemy.exc.OperationalError: (psycopg.OperationalError) failed to resolve host 'db.<PROJECT>.supabase.co': [Errno 8] nodename nor servname provided, or not known
+E   (Background on this error at: https://sqlalche.me/e/21/e3q8)
+---------------------------- Captured stdout setup -----------------------------
+02:28:49 INFO  [req=50e81fc66ab8] LOGIN_OK: User customer1@no-email.invalid logged in (roles customer)
+------------------------------ Captured log setup ------------------------------
+INFO     medassist:logging.py:92 User customer1@no-email.invalid logged in (roles customer)
+___________________ test_feed_without_claims_returns_nothing ___________________
+tests/test_feed.py:133: in test_feed_without_claims_returns_nothing
+    with psycopg.connect(url) as conn:
+         ^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/psycopg/connection.py:101: in connect
+    attempts = conninfo_attempts(params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/psycopg/_conninfo_attempts.py:55: in conninfo_attempts
+    raise last_exc
+E   psycopg.OperationalError: failed to resolve host 'db.<PROJECT>.supabase.co': [Errno 8] nodename nor servname provided, or not known
+____________ test_feed_rls_claims_do_not_leak_on_pooled_connection _____________
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/base.py:154: in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/base.py:3303: in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:460: in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:1355: in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:728: in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/impl.py:176: in _do_get
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/util/langhelpers.py:166: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/impl.py:174: in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:401: in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:690: in __init__
+    self.__connect()
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:947: in __connect
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/util/langhelpers.py:166: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:943: in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/create.py:645: in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/default.py:869: in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/psycopg/connection.py:101: in connect
+    attempts = conninfo_attempts(params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/psycopg/_conninfo_attempts.py:55: in conninfo_attempts
+    raise last_exc
+E   psycopg.OperationalError: failed to resolve host 'db.<PROJECT>.supabase.co': [Errno 8] nodename nor servname provided, or not known
+
+The above exception was the direct cause of the following exception:
+tests/test_feed.py:218: in test_feed_rls_claims_do_not_leak_on_pooled_connection
+    items_a_first = feed_service.list_feed_items(USER_A)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/services/feed.py:44: in list_feed_items
+    with supabase_user_connection(user_id) as conn:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/contextlib.py:203: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+app/supabase_db.py:29: in supabase_user_connection
+    with engine.connect() as conn:
+         ^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/base.py:3279: in connect
+    return self._connection_cls(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/base.py:156: in __init__
+    Connection._handle_dbapi_exception_noconnection(
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/base.py:2436: in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/base.py:154: in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/base.py:3303: in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:460: in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:1355: in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:728: in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/impl.py:176: in _do_get
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/util/langhelpers.py:166: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/impl.py:174: in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:401: in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:690: in __init__
+    self.__connect()
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:947: in __connect
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/util/langhelpers.py:166: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+.venv/lib/python3.15/site-packages/sqlalchemy/pool/base.py:943: in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/create.py:645: in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/sqlalchemy/engine/default.py:869: in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/psycopg/connection.py:101: in connect
+    attempts = conninfo_attempts(params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/psycopg/_conninfo_attempts.py:55: in conninfo_attempts
+    raise last_exc
+E   sqlalchemy.exc.OperationalError: (psycopg.OperationalError) failed to resolve host 'db.<PROJECT>.supabase.co': [Errno 8] nodename nor servname provided, or not known
+E   (Background on this error at: https://sqlalche.me/e/21/e3q8)
+________________________ test_get_task_cost_exact_total ________________________
+tests/test_mcp.py:125: in test_get_task_cost_exact_total
+    assert out["total"] == pytest.approx(1.06)
+E   assert 0.01 == 1.06 ± 1.1e-06
+E     
+E     comparison failed
+E     Obtained: 0.01
+E     Expected: 1.06 ± 1.1e-06
+______________ test_create_automation_ticket_mcp_user_idempotent _______________
+app/mcp/tool_impl.py:156: in create_automation_ticket_impl
+    result = create_automation_ticket(
+app/services/automation_tickets.py:75: in create_automation_ticket
+    raise AppError("ORDER_NOT_FOUND", f"Unknown order {order_no}", 404)
+E   app.shared.errors.AppError: ('ORDER_NOT_FOUND', 'Unknown order BLK-1797800318415', 404)
+
+The above exception was the direct cause of the following exception:
+tests/test_mcp.py:138: in test_create_automation_ticket_mcp_user_idempotent
+    first = create_automation_ticket_impl(
+app/mcp/tool_impl.py:168: in create_automation_ticket_impl
+    raise ToolRejected(exc.message, exc.status_code, code=exc.code) from exc
+E   app.mcp.tool_errors.ToolRejected: Unknown order BLK-1797800318415
+=============================== warnings summary ===============================
+tests/test_feed.py::test_feed_area_scoped
+tests/test_feed.py::test_feed_save_unsave
+  /Users/vinaysinghania/Downloads/MedAssist/backend/.venv/lib/python3.15/site-packages/jwt/api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 13 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+tests/test_feed.py::test_feed_area_scoped
+tests/test_feed.py::test_feed_area_scoped
+tests/test_feed.py::test_feed_save_unsave
+  /Users/vinaysinghania/Downloads/MedAssist/backend/.venv/lib/python3.15/site-packages/jwt/api_jwt.py:370: InsecureKeyLengthWarning: The HMAC key is 13 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    decoded = self.decode_complete(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_feed.py::test_feed_area_scoped - sqlalchemy.exc.Operational...
+FAILED tests/test_feed.py::test_feed_save_unsave - sqlalchemy.exc.Operational...
+FAILED tests/test_feed.py::test_feed_without_claims_returns_nothing - psycopg...
+FAILED tests/test_feed.py::test_feed_rls_claims_do_not_leak_on_pooled_connection
+FAILED tests/test_mcp.py::test_get_task_cost_exact_total - assert 0.01 == 1.0...
+FAILED tests/test_mcp.py::test_create_automation_ticket_mcp_user_idempotent
+6 failed, 5 warnings in 1.65s
+AC4_FAIL_DETAIL_EXIT:1
+
+===== AC-4 note: first story-command run failed because workspace .env pointed MCP_DATABASE_URL at live medassist and SUPABASE_DB_URL at a placeholder host. Re-running the same pytest suite isolated to medassist_test + local Supabase, matching scripts/run-tests.sh DB targets. Credentials not recorded. =====
+===== AC-4 isolated full backend suite =====
+COMMAND: cd /Users/vinaysinghania/Downloads/MedAssist/backend && .venv/bin/python -m pytest tests -q
+ENV: TEST_DATABASE_URL/DATABASE_URL -> medassist_test@127.0.0.1:5433; MCP_DATABASE_URL -> mcp_user@medassist_test; SUPABASE_* -> local 127.0.0.1:54322; NO_REPLY_ESCALATION_SKIP_LOCK unset
+
+........................................................................ [ 64%]
+.......................................                                  [100%]
+=============================== warnings summary ===============================
+tests/integration/test_rbac_shop_admin.py: 7 warnings
+tests/integration/test_wallet_orders.py: 3 warnings
+tests/test_ai_provider.py: 1 warning
+tests/test_ambulance.py: 1 warning
+tests/test_auth.py: 6 warnings
+tests/test_feed.py: 3 warnings
+tests/test_logging.py: 1 warning
+tests/test_rag.py: 4 warnings
+tests/test_sse.py: 1 warning
+tests/test_webhook_replay.py: 1 warning
+  /Users/vinaysinghania/Downloads/MedAssist/backend/.venv/lib/python3.15/site-packages/jwt/api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 13 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+tests/integration/test_rbac_shop_admin.py: 8 warnings
+tests/integration/test_wallet_orders.py: 3 warnings
+tests/test_ai_provider.py: 1 warning
+tests/test_ambulance.py: 1 warning
+tests/test_auth.py: 5 warnings
+tests/test_feed.py: 3 warnings
+tests/test_logging.py: 1 warning
+tests/test_rag.py: 4 warnings
+tests/test_sse.py: 1 warning
+tests/test_webhook_replay.py: 1 warning
+  /Users/vinaysinghania/Downloads/MedAssist/backend/.venv/lib/python3.15/site-packages/jwt/api_jwt.py:370: InsecureKeyLengthWarning: The HMAC key is 13 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    decoded = self.decode_complete(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+111 passed, 56 warnings in 25.15s
+AC4_ISOLATED_EXIT:0

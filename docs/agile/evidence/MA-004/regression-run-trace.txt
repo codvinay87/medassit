@@ -1,0 +1,12 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "allow-build-scripts". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] $ next dev
+
+Running 2 tests using 1 worker
+
+(node:78282) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 e2e/full-journey.spec.ts:3:1 › customer places order and admin sees live alert (7.1s)
+  ✓  2 e2e/login-shop.spec.ts:3:1 › customer login and place insulin order (1.8s)
+
+  2 passed (17.1s)

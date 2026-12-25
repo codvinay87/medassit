@@ -1,0 +1,16 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "allow-build-scripts". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] $ next dev
+
+Running 6 tests using 1 worker
+
+(node:47729) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 e2e/stories/MA-001-admin-console.spec.ts:18:3 › MA-001 admin console › [MA-001][AC-1] admin login lands on /admin with Admin console heading (3.8s)
+  ✓  2 e2e/stories/MA-001-admin-console.spec.ts:25:3 › MA-001 admin console › [MA-001][AC-2] support and customer still land on their home routes (3.5s)
+  ✓  3 e2e/stories/MA-001-admin-console.spec.ts:36:3 › MA-001 admin console › [MA-001][AC-3] medical support cannot view admin console or admin API data (1.5s)
+  ✓  4 e2e/stories/MA-001-admin-console.spec.ts:55:3 › MA-001 admin console › [MA-001][AC-4] sync logs show level workflow message without undefined (1.5s)
+  ✓  5 e2e/stories/MA-001-admin-console.spec.ts:89:3 › MA-001 admin console › [MA-001][AC-5] edit roles save restore and block self admin removal (1.8s)
+  ✓  6 e2e/stories/MA-001-admin-console.spec.ts:120:3 › MA-001 admin console › [MA-001][AC-6] admin tabs visible and reprocess calls API (1.6s)
+
+  6 passed (19.3s)

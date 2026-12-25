@@ -1,0 +1,11 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "allow-build-scripts". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] $ next dev
+
+Running 1 test using 1 worker
+
+(node:70024) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 e2e/stories/MA-003-call-screen.spec.ts:72:3 › MA-003 medical support call screen › [MA-003][AC-3] Summary shows text after symptom logged (51.2s)
+
+  1 passed (58.4s)

@@ -1,0 +1,345 @@
+{
+  "name": "WF2 Inbound reply router",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "whatsapp-reply-in",
+        "responseMode": "lastNode"
+      },
+      "id": "whatsapp-reply-in",
+      "name": "WhatsApp Reply In",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "telegram-reply-in",
+        "responseMode": "lastNode"
+      },
+      "id": "telegram-reply-in",
+      "name": "Telegram Reply In",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "name": "channel",
+              "value": "whatsapp",
+              "type": "string"
+            },
+            {
+              "name": "from",
+              "value": "={{ $json.from ?? $json.body?.from }}",
+              "type": "string"
+            },
+            {
+              "name": "text",
+              "value": "={{ $json.text ?? $json.body?.text }}",
+              "type": "string"
+            },
+            {
+              "name": "provider_message_id",
+              "value": "={{ $json.provider_message_id ?? $json.body?.provider_message_id ?? $execution.id }}",
+              "type": "string"
+            },
+            {
+              "name": "received_at",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "id": "normalise-whatsapp",
+      "name": "Normalise WhatsApp",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3,
+      "position": [
+        280,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "name": "channel",
+              "value": "telegram",
+              "type": "string"
+            },
+            {
+              "name": "from",
+              "value": "={{ $json.chat_id ?? $json.body?.chat_id }}",
+              "type": "string"
+            },
+            {
+              "name": "text",
+              "value": "={{ $json.text ?? $json.body?.text }}",
+              "type": "string"
+            },
+            {
+              "name": "provider_message_id",
+              "value": "={{ $json.provider_message_id ?? $json.body?.provider_message_id ?? $execution.id }}",
+              "type": "string"
+            },
+            {
+              "name": "received_at",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "id": "normalise-telegram",
+      "name": "Normalise Telegram",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3,
+      "position": [
+        280,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.BACKEND_URL + '/webhooks/n8n/reply' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { channel: $json.channel, from: $json.from, text: $json.text, provider_message_id: $json.provider_message_id, received_at: $json.received_at } }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Internal-Token",
+              "value": "={{ $env.INTERNAL_TOKEN }}"
+            }
+          ]
+        },
+        "options": {
+          "retry": {
+            "maxTries": 3,
+            "waitBetweenTries": 5000
+          }
+        }
+      },
+      "id": "forward-to-backend",
+      "name": "Forward To Backend",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [
+        560,
+        350
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "ALL_GOOD",
+              "conditions": {
+                "string": [
+                  {
+                    "value1": "={{ $json.action }}",
+                    "operation": "equal",
+                    "value2": "ALL_GOOD"
+                  }
+                ]
+              }
+            },
+            {
+              "outputKey": "AMBULANCE",
+              "conditions": {
+                "string": [
+                  {
+                    "value1": "={{ $json.action }}",
+                    "operation": "equal",
+                    "value2": "AMBULANCE"
+                  }
+                ]
+              }
+            },
+            {
+              "outputKey": "TALK",
+              "conditions": {
+                "string": [
+                  {
+                    "value1": "={{ $json.action }}",
+                    "operation": "contains",
+                    "value2": "TALK"
+                  }
+                ]
+              }
+            },
+            {
+              "outputKey": "UNMATCHED",
+              "conditions": {
+                "string": [
+                  {
+                    "value1": "={{ $json.action }}",
+                    "operation": "equal",
+                    "value2": "UNMATCHED"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "id": "route-action",
+      "name": "Route Action",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [
+        840,
+        350
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json:{sent:true,channel:'whatsapp',reply_text:$json.reply_text}}];"
+      },
+      "id": "reply-whatsapp",
+      "name": "Reply WhatsApp",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json:{sent:true,channel:'telegram',reply_text:$json.reply_text}}];"
+      },
+      "id": "reply-telegram",
+      "name": "Reply Telegram",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json:{alert:'AMBULANCE requested ' + ($json.ticket_no || '')}}];"
+      },
+      "id": "alert-on-call",
+      "name": "Alert On-call",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        350
+      ]
+    }
+  ],
+  "connections": {
+    "WhatsApp Reply In": {
+      "main": [
+        [
+          {
+            "node": "Normalise WhatsApp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Reply In": {
+      "main": [
+        [
+          {
+            "node": "Normalise Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalise WhatsApp": {
+      "main": [
+        [
+          {
+            "node": "Forward To Backend",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalise Telegram": {
+      "main": [
+        [
+          {
+            "node": "Forward To Backend",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Forward To Backend": {
+      "main": [
+        [
+          {
+            "node": "Route Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Action": {
+      "main": [
+        [
+          {
+            "node": "Reply WhatsApp",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Alert On-call",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply WhatsApp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "WF-ERR Error workflow"
+  }
+}

@@ -1,0 +1,21 @@
+# MA-011 QA run Mon Dec 21 20:23:23 IST 2026 - credentials not recorded
+## pytest tests/test_ma_011_role_api_fields.py -v
+tests/test_ma_011_role_api_fields.py::test_ma_011_additive_fields PASSED [ 50%]
+tests/test_ma_011_role_api_fields.py::test_ma_011_role_api_403_matrix PASSED [100%]
+======================== 2 passed, 6 warnings in 1.99s =========================
+## full: pytest tests ../supabase/tests/test_import_feed.py -q --tb=line
+tests/test_ambulance.py: 1 warning
+tests/test_auth.py: 5 warnings
+tests/test_feed.py: 3 warnings
+tests/test_logging.py: 1 warning
+tests/test_ma_005_ticket_detail.py: 3 warnings
+tests/test_ma_007_reprocess_malformed.py: 10 warnings
+tests/test_ma_011_role_api_fields.py: 2 warnings
+tests/test_rag.py: 4 warnings
+tests/test_sse.py: 1 warning
+tests/test_webhook_replay.py: 1 warning
+  /Users/vinaysinghania/Downloads/MedAssist/backend/.venv/lib/python3.15/site-packages/jwt/api_jwt.py:370: InsecureKeyLengthWarning: The HMAC key is 13 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    decoded = self.decode_complete(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+148 passed, 86 warnings in 31.85s

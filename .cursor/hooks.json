@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [
+      {
+        "command": ".cursor/hooks/block-git-write.sh",
+        "matcher": "\\bgit\\b",
+        "timeout": 10,
+        "failClosed": true
+      }
+    ],
+    "stop": [
+      {
+        "command": ".cursor/hooks/dod-gate.sh",
+        "timeout": 15,
+        "loop_limit": 3
+      }
+    ]
+  }
+}

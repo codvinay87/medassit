@@ -1,0 +1,19 @@
+# MA-005 API/DB checks (credentials not recorded)
+# Verified: 2026-12-21 ~03:10 IST by qa-playwright
+
+## AC-3 — resend check-in (pytest-integrated SQL)
+Source: backend/tests/test_ma_005_ticket_detail.py::test_ma_005_resend_checkin
+Command env: TEST_DATABASE_URL -> medassist_test@127.0.0.1:5433 (docker stack password from MedAssist copy .env, not logged)
+
+Assertions exercised in passing run (docs/agile/evidence/MA-005/pytest-ma005-section.txt):
+- POST /api/v1/tickets/{T}/checkin/resend returns 200; session_code matches ^MA-[A-Z0-9]{4}$; checkin_id present.
+- checkins row count for ticket T increases by exactly 1; new row status SCHEDULED with matching session_code.
+- outbox row count for topic checkin.start and ticket_id T increases by exactly 1; latest payload checkin_id matches response.
+- Ticket status unchanged (NEEDS_CALLBACK before and after).
+- CLOSED ticket resend returns 409 CHECKIN_RESEND_NOT_ALLOWED; no new checkins for closed ticket.
+- customer resend returns 403 FORBIDDEN.
+- caplog contains CHECKIN_RESENT with message "Check-in resent for ticket TKT-".
+
+## AC-10 — UI resend (outbox row)
+Playwright [MA-005][AC-10] did not run (serial suite stopped after AC-8 failure).
+DB outbox assertion for UI resend is not independently re-run here; AC-3 pytest covers the same server-side outbox/checkin invariants.

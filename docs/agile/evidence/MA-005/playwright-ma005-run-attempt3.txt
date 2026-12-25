@@ -1,0 +1,43 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "allow-build-scripts". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] $ next dev
+
+Running 12 tests using 1 worker
+
+(node:97904) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 e2e/stories/MA-005-ticket-detail.spec.ts:31:3 › MA-005 ticket detail › [MA-005][AC-4] header and progress (15.2s)
+  ✓   2 e2e/stories/MA-005-ticket-detail.spec.ts:50:3 › MA-005 ticket detail › [MA-005][AC-5] timeline (6.6s)
+  ✓   3 e2e/stories/MA-005-ticket-detail.spec.ts:66:3 › MA-005 ticket detail › [MA-005][AC-6] messages (6.3s)
+  ✓   4 e2e/stories/MA-005-ticket-detail.spec.ts:86:3 › MA-005 ticket detail › [MA-005][AC-7] symptoms and cost (5.0s)
+  ✓   5 e2e/stories/MA-005-ticket-detail.spec.ts:105:3 › MA-005 ticket detail › [MA-005][AC-15] design 8.4 layout (5.0s)
+  ✘   6 e2e/stories/MA-005-ticket-detail.spec.ts:152:3 › MA-005 ticket detail › [MA-005][AC-8] AI summary with symptom (3.1m)
+  -   7 e2e/stories/MA-005-ticket-detail.spec.ts:172:3 › MA-005 ticket detail › [MA-005][AC-10] resend check-in
+  -   8 e2e/stories/MA-005-ticket-detail.spec.ts:192:3 › MA-005 ticket detail › [MA-005][AC-11] mark callback done
+  -   9 e2e/stories/MA-005-ticket-detail.spec.ts:223:3 › MA-005 ticket detail › [MA-005][AC-12] close ticket
+(node:98214) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  10 e2e/stories/MA-005-ticket-detail.spec.ts:248:1 › [MA-005][AC-9] AI summary without symptoms (6.1s)
+  ✓  11 e2e/stories/MA-005-ticket-detail.spec.ts:262:1 › [MA-005][AC-13] book ambulance and escalation path (10.4s)
+  ✓  12 e2e/stories/MA-005-ticket-detail.spec.ts:305:1 › [MA-005][AC-14] permission matrix (11.2s)
+
+
+  1) e2e/stories/MA-005-ticket-detail.spec.ts:152:3 › MA-005 ticket detail › [MA-005][AC-8] AI summary with symptom 
+
+    TimeoutError: page.waitForResponse: Timeout 180000ms exceeded while waiting for event "response"
+
+      156 |     await page.getByRole("link", { name: ticketT.ticketNo }).click();
+      157 |
+    > 158 |     const summaryPromise = page.waitForResponse(
+          |                                 ^
+      159 |       (res) =>
+      160 |         res.url().includes(`/tickets/${ticketT.ticketId}/summary`) &&
+      161 |         res.request().method() === "POST" &&
+        at /Users/vinaysinghania/Downloads/MedAssist/web/e2e/stories/MA-005-ticket-detail.spec.ts:158:33
+
+    Error Context: ../docs/agile/evidence/MA-005/test-results/stories-MA-005-ticket-deta-459bc-C-8-AI-summary-with-symptom/error-context.md
+
+  1 failed
+    e2e/stories/MA-005-ticket-detail.spec.ts:152:3 › MA-005 ticket detail › [MA-005][AC-8] AI summary with symptom 
+  3 did not run
+  8 passed (6.5m)

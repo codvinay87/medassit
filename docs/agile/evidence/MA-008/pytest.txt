@@ -1,0 +1,25 @@
+## MA-008 + feed (SUPABASE_* env, local Supabase :54322)
+============================= test session starts ==============================
+platform darwin -- Python 3.15.0, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinaysinghania/Downloads/MedAssist/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/vinaysinghania/Downloads/MedAssist/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0, asyncio-1.5.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 10 items
+tests/test_ma_008_area_feed_grant.py::test_ma_008_authenticated_and_serendy_app_can_select_area_feed PASSED [ 10%]
+tests/test_ma_008_area_feed_grant.py::test_ma_008_migration_grant_is_guarded PASSED [ 20%]
+tests/test_ma_008_area_feed_grant.py::test_ma_008_migration_runs_without_authenticated_role PASSED [ 30%]
+tests/test_ma_008_area_feed_grant.py::test_ma_008_migration_grants_when_role_exists_and_is_idempotent PASSED [ 40%]
+tests/test_feed.py::test_feed_requires_customer_role PASSED              [ 50%]
+tests/test_feed.py::test_feed_area_scoped PASSED                         [ 60%]
+tests/test_feed.py::test_feed_save_unsave PASSED                         [ 70%]
+tests/test_feed.py::test_feed_without_claims_returns_nothing PASSED      [ 80%]
+tests/test_feed.py::test_settings_excludes_import_db_url PASSED          [ 90%]
+tests/test_feed.py::test_feed_rls_claims_do_not_leak_on_pooled_connection PASSED [100%]
+============================== 10 passed in 1.29s ==============================
+
+## full suite (TEST_DATABASE_URL docker :5433)
+........................................................................ [ 50%]
+.......................................................................  [100%]
+143 passed in 29.39s

@@ -1,0 +1,1 @@
+"""Domain rules: ticket state machine and reply parsing."""

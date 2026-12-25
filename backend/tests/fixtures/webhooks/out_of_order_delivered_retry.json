@@ -1,0 +1,6 @@
+{
+  "event_id": "replay-ooo-delivered-002",
+  "event_type": "order.delivered",
+  "order": { "external_order_id": "BLK-REPLAY-OOO-001" },
+  "delivery": { "rider_external_id": "rider_replay_1" }
+}

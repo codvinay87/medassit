@@ -1,0 +1,23 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "allow-build-scripts". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] $ next dev
+
+Running 12 tests using 1 worker
+
+(node:46189) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 e2e/stories/MA-011-design-gaps.spec.ts:65:3 › MA-011 ambulance booking sheet and driver page › [MA-011][AC-1] booking sheet opens and is gated (10.5s)
+  ✓   2 e2e/stories/MA-011-design-gaps.spec.ts:125:3 › MA-011 ambulance booking sheet and driver page › [MA-011][AC-2] booking result (5.6s)
+  ✓   3 e2e/stories/MA-011-design-gaps.spec.ts:180:3 › MA-011 ambulance booking sheet and driver page › [MA-011][AC-3] driver start session (3.4s)
+  ✓   4 e2e/stories/MA-011-design-gaps.spec.ts:216:3 › MA-011 ambulance booking sheet and driver page › [MA-011][AC-4] driver arrive and hand over (16.9s)
+  ✓   5 e2e/stories/MA-011-design-gaps.spec.ts:294:3 › MA-011 rider page › [MA-011][AC-5] rider layout (5.2s)
+  ✓   6 e2e/stories/MA-011-design-gaps.spec.ts:335:3 › MA-011 rider page › [MA-011][AC-6] rider actions (3.5s)
+  ✓   7 e2e/stories/MA-011-design-gaps.spec.ts:375:3 › MA-011 rider page › [MA-011][AC-6] standard delivery shows no toast (2.8s)
+  ✓   8 e2e/stories/MA-011-design-gaps.spec.ts:403:3 › MA-011 store page › [MA-011][AC-7] store layout (3.6s)
+  ✓   9 e2e/stories/MA-011-design-gaps.spec.ts:459:3 › MA-011 store page › [MA-011][AC-8] store actions (2.8s)
+  ✓  10 e2e/stories/MA-011-design-gaps.spec.ts:507:3 › MA-011 permissions › [MA-011][AC-9] additive API fields (2.2s)
+  ✓  11 e2e/stories/MA-011-design-gaps.spec.ts:536:3 › MA-011 permissions › [MA-011][AC-10] role API 403 matrix (1.2s)
+  ✓  12 e2e/stories/MA-011-design-gaps.spec.ts:560:3 › MA-011 permissions › [MA-011][AC-11] route guard (7.0s)
+
+  12 passed (1.4m)
+exit=0

@@ -1,0 +1,14 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "allow-build-scripts". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] $ next dev
+
+Running 4 tests using 1 worker
+
+(node:56901) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 e2e/stories/MA-002-shop-catalog.spec.ts:43:3 › MA-002 shop catalog › [MA-002][AC-1] shop lists all 30 seeded medicines with 8 life-saving badges (3.7s)
+  ✓  2 e2e/stories/MA-002-shop-catalog.spec.ts:76:3 › MA-002 shop catalog › [MA-002][AC-2] wallet order debits the exact price and shows in /orders (2.8s)
+  ✓  3 e2e/stories/MA-002-shop-catalog.spec.ts:119:3 › MA-002 shop catalog › [MA-002][AC-3] shop search filters by name or SKU and clears back to 30 (1.6s)
+  ✓  4 e2e/stories/MA-002-shop-catalog.spec.ts:139:3 › MA-002 shop catalog › [MA-002][AC-4] rider cannot open customer shop (route guard) (1.5s)
+
+  4 passed (16.0s)
