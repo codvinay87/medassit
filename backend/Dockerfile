@@ -1,8 +1,10 @@
 FROM python:3.12-slim
 WORKDIR /app
 RUN pip install --no-cache-dir uv
-COPY pyproject.toml ./
-RUN uv sync --no-dev
+COPY pyproject.toml uv.lock ./
+RUN uv sync --no-dev --frozen
 COPY . .
+RUN useradd --create-home --uid 1001 appuser && chown -R appuser:appuser /app
+USER appuser
 EXPOSE 8000
-CMD ["uv", "run", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uv", "run", "--no-sync", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
